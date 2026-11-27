@@ -395,7 +395,7 @@ PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "lega
           "count_locked_matches", "duel_cards",  # Phrase finder + Mood Duel: counts / basic+free cards only, rate-limited
           # the original app's functions: they check the user inside and answer "Sign in first" / False / None
           "save_note", "delete_note", "update_note", "get_notes", "update_local_storage", "get_music", "get_video",
-          "get_voice", "send_interest", "is_alive_check", "set_points", "get_points"}
+          "get_voice", "send_interest", "is_alive_check", "set_points", "get_points", "lifetime_status", "lifetime_confirm"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue

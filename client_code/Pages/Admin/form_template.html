@@ -19,6 +19,7 @@
           <div class="ui-card ui-stat ad-stat"><anvil-component type="Label" name="s_lessons" prop:role='["stat-num"]'></anvil-component><span>lessons finished</span></div>
           <div class="ui-card ui-stat ad-stat"><anvil-component type="Label" name="s_notes" prop:role='["stat-num"]'></anvil-component><span>saved phrases</span></div>
         </div>
+        <anvil-component type="Button" name="lifetime_button" prop:text="Lifetime sales ($34)" prop:role='["btn"]'></anvil-component>
       </div>
 
       <div anvil:name="feedback_part">
@@ -62,7 +63,7 @@
         <div class="ui-grid two">
           <div class="ui-card">
             <h3>French library</h3>
-            <p class="muted small">The French phrases live in the FrenchSentences and FrenchSentences_translation tables (edit them in the Anvil editor). Availability: <b>basic</b> = everyone, <b>free</b> = any account, <b>premium</b> = customer_type "premium".</p>
+            <p class="muted small">The French phrases live in the FrenchSentences and FrenchSentences_translation tables (edit them in the Anvil editor). Availability: <b>basic</b> = everyone, <b>free</b> = any account, <b>premium</b> = customer_type "premium" or $34 lifetime access (once the Stripe key is set).</p>
             <anvil-component type="Label" name="c_access" prop:role='["strong"]'></anvil-component>
             <anvil-component type="Label" name="c_units" prop:role='["fine-print"]'></anvil-component>
             <anvil-component type="Label" name="c_voices" prop:role='["fine-print"]'></anvil-component>

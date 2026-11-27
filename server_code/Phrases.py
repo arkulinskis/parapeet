@@ -12,7 +12,7 @@ import anvil.server
 from anvil.tables import app_tables
 
 from . import common as C
-from . import DemoData, finder, langs, tones
+from . import DemoData, Lifetime, finder, langs, tones
 
 LEVELS = {"basic": ["basic"], "free": ["basic", "free"], "premium": ["basic", "free", "premium"]}
 TABLES = {"fr": ("frenchsentences", "voicefiles"), "es": ("spanishsentences", "voicefiles_spanish"),
@@ -49,7 +49,10 @@ def level_of(user):
     if user is None:
         return "basic"
     kind = (user["customer_type"] or "").strip().lower()
-    return "premium" if kind == "premium" else "free"
+    if kind == "premium":
+        return "premium"
+    # $34 lifetime access opens the premium phrase sets too (only once the gate is on: while it's off, nothing changes)
+    return "premium" if Lifetime.gate_on() and Lifetime.unlocked(user) else "free"
 
 
 def _avail(row):

@@ -91,6 +91,20 @@ and "spoken" marks as seeds and mastery the first time they open the new one.
 the phrase library by unit/access/voices, the languages with what's still to translate, phrase CSV download and
 Spanish / Italian upload, and the "more phrases" requests), light and dark, the Android asset links.
 
+## Lifetime access ($34)
+
+One payment unlocks the paid extra for good. **Off until the App Secret `stripe_secret_key` is set**: until then
+everything is free and nothing about prices shows. Setup: `APP_MAKER/money/lifetime/STRIPE_SETUP.md`.
+
+- **Free:** Every basic and free phrase in 10 moods (FR/ES/IT), Play, lessons, the Phrase finder, Mood Duel,
+  Practice call, the phrasebook.
+- **Paid:** **The premium phrase sets** (Availability "premium"): `Phrases.level_of` gives buyers the premium level
+  once the gate is on (customer_type "premium" still works); a locked premium lesson on Play opens the offer
+  (`Pages/Play` `_open_lesson`).
+- Buy: Profile -> Lifetime access (shown once the key is set). Admin -> Lifetime sales ($34): capture, cancel,
+  refund, give free, or switch the gate off. Code: `server_code/Lifetime.py`, `server_code/lifetime_config.py`, `client_code/lifetime.py`,
+  `client_code/Dialogs/LifetimeOffer`, `client_code/Dialogs/LifetimeSales` (shared files from APP_MAKER/template-forms).
+
 ## Setting it up in Anvil (once)
 
 The app already exists in Anvil (parapeet.com) and runs `master`. After a push that adds tables or columns:

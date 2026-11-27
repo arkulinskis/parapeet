@@ -1,7 +1,7 @@
 from anvil import *
 
 from ._anvil_designer import PlayTemplate
-from ... import game, gamerules as G, phrases, router, state, tones
+from ... import game, gamerules as G, lifetime, phrases, router, state, tones
 
 
 class Play(PlayTemplate):
@@ -63,6 +63,9 @@ class Play(PlayTemplate):
                 router.go("auth", "signup")
             return
         if lesson["locked"]:
+            if state.me() and lifetime.gate_on() and not lifetime.unlocked():   # premium phrase sets = lifetime access
+                lifetime.offer("The premium phrase sets")
+                return
             if state.me():
                 if confirm("More phrases for this unit are being recorded. Want to hear when they're ready?",
                            title="Coming soon", buttons=[("No thanks", False), ("Yes, tell me", True)], role="app-dialog"):

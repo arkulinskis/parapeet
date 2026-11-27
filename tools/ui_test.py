@@ -1,6 +1,7 @@
 """Run the app for real in the open-source Anvil App Server (Docker) and drive it with headless Chrome.
 
     python -I tools/ui_test.py                 the user journey (tools/ui/flow.js), the phone-width check (phone.js), admin (admin.js)
+    python -I tools/ui_test.py --only lifetime.js  one script (flow.js, phone.js, admin.js or lifetime.js)
     python -I tools/ui_test.py --shots DIR     also screenshots of every page (desktop + phone, light + dark) into DIR
     python -I tools/ui_test.py --stop          stop the local server afterwards
 
@@ -114,7 +115,10 @@ def main():
     start(restart="--restart" in args)
     out = pathlib.Path(tempfile.mkdtemp(prefix=KEY + "-ui-"))
     failed = False
-    for script, window in (("flow.js", "1280,1000"), ("phone.js", "390,844"), ("admin.js", "1280,1000")):
+    only = args[args.index("--only") + 1] if "--only" in args else None  # e.g. --only lifetime.js
+    for script, window in (("flow.js", "1280,1000"), ("phone.js", "390,844"), ("admin.js", "1280,1000"), ("lifetime.js", "1280,1000")):
+        if (only and script != only) or (not only and script == "lifetime.js"):
+            continue
         text = drive(script, window, out / script.replace(".js", ""))
         res = result(text)
         errors = [l for l in text.splitlines() if "[EXCEPTION]" in l or "Python exception" in l or "Error report" in l]
