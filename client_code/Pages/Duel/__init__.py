@@ -63,7 +63,9 @@ class Duel(DuelTemplate):
             if not self.cards:
                 self.intro_part.visible = False
                 self.broken_part.visible = True
-                self.broken_text.text = "The sentences in this link aren't available any more. Start a fresh duel and send it back."
+                self.broken_text.text = ("Couldn't load this duel. Check your connection and open the link again."
+                                         if getattr(self, "_load_failed", False) else
+                                         "The sentences in this link aren't available any more. Start a fresh duel and send it back.")
                 return
             self.intro_title.text = ("%s got %d/%d." % (self.rival, min(self.their, self.link_total), self.link_total)) if self.their >= 0 \
                 else "%s dares you." % self.rival
@@ -93,7 +95,9 @@ class Duel(DuelTemplate):
         self.link_total = len(pairs)
         try:
             return list(anvil.server.call("duel_cards", self.lang, pairs) or [])[:CARDS]
-        except Exception:
+        except Exception as e:
+            print("duel_cards failed: %r" % (e,))
+            self._load_failed = True
             return []
 
     def _pick_cards(self):
@@ -216,8 +220,10 @@ class Duel(DuelTemplate):
         try:
             res = game.record_lesson("duel", None, self.results, self.lang)
             seeds = int(res.get("seeds") or 0)
-        except Exception:
+        except Exception as e:
+            print("record_lesson failed: %r" % (e,))
             seeds = 0
+            state.toast("Your seeds from this round couldn't be saved. Check your connection and play again.", "error")
         if self.layout is not None:
             self.layout.refresh_stats()
         self.my_score.text = "%d/%d" % (mine, total)

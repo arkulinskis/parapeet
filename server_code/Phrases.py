@@ -24,14 +24,14 @@ def table(code):
     alert is accepted in the Anvil editor)."""
     try:
         return getattr(app_tables, TABLES[langs.valid(code)][0])
-    except Exception:
+    except (AttributeError, KeyError):
         return None
 
 
 def voice_table(code):
     try:
         return getattr(app_tables, "voicefiles_english" if code == "en" else TABLES[langs.valid(code)][1])
-    except Exception:
+    except (AttributeError, KeyError):
         return None
 
 
@@ -39,10 +39,7 @@ def rows(code):
     t = table(code)
     if t is None:
         return []
-    try:
-        return list(t.search())
-    except Exception:
-        return []
+    return list(t.search())
 
 
 def level_of(user):

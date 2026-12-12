@@ -326,8 +326,10 @@ class Call(CallTemplate):
         try:
             res = game.record_lesson("call", None, self.results)
             seeds = int(res.get("seeds") or 0)
-        except Exception:
+        except Exception as e:
+            print("record_lesson failed: %r" % (e,))
             seeds = 0
+            state.toast("Your seeds from this round couldn't be saved. Check your connection and play again.", "error")
         if self.layout is not None:
             self.layout.refresh_stats()
         said = len([r for r in self.results if r["ok"] and r["type"] == "say"])
