@@ -1,0 +1,18 @@
+<anvil-form layout="parapeet.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pn-wrap">
+      <anvil-component type="parapeet.Components.TravelNav" name="nav" prop:page="quebec"></anvil-component>
+      <h1>Québec, in its own words</h1>
+      <p class="pn-lead">What people really say in Montréal and Québec City, who you can say it to, and what the textbook would have you say.</p>
+      <div class="pn-tu"><b>Tu or vous?</b> <span anvil:dom-node="tu_note"></span> <a class="small" anvil:name="tu_src" target="_blank" rel="noopener">OQLF</a></div>
+      <anvil-component type="RepeatingPanel" name="reg_panel" prop:item_template="parapeet.Items.FindChip" prop:role='["pn-chips"]'></anvil-component>
+      <anvil-component type="Label" name="voice_note" prop:role='["fine-print"]'></anvil-component>
+      <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="parapeet.Items.QuebecRow" prop:role='["pn-rows"]'></anvil-component>
+      <div class="pn-more" anvil:name="more">
+        <anvil-component type="Label" name="more_text"></anvil-component>
+        <anvil-component type="Button" name="more_button" prop:text="See what's in it" prop:role='["btn", "btn-sm"]'></anvil-component>
+      </div>
+      <p class="fine pn-foot">Meanings checked with the Office québécois de la langue française and the Usito dictionary. Our example sentences haven't been read by a Quebecer yet: tell us if one sounds off.</p>
+    </div>
+  </anvil-block>
+</anvil-form>

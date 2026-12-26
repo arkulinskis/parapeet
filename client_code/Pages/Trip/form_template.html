@@ -1,0 +1,48 @@
+<anvil-form layout="parapeet.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pn-wrap">
+      <anvil-component type="parapeet.Components.TravelNav" name="nav" prop:page="trip"></anvil-component>
+      <section class="pn-count" anvil:name="count_part">
+        <div>
+          <anvil-component type="Label" name="count_num" prop:role='["pn-count-num"]'></anvil-component>
+          <anvil-component type="Label" name="count_text" prop:role='["pn-count-text"]'></anvil-component>
+          <anvil-component type="Label" name="count_sub" prop:role='["fine-print"]'></anvil-component>
+        </div>
+        <div class="pn-strip" anvil:dom-node="strip" aria-hidden="true"></div>
+      </section>
+      <section anvil:name="setup_part" class="pn-setup">
+        <h1>When do you leave?</h1>
+        <p class="pn-lead">Pick the day and the places you'll visit. You get five phrases a day until then, the useful ones first.</p>
+        <label class="pn-field"><span>Departure date</span><input type="date" class="pn-date" anvil:dom-node="date"></label>
+        <div class="pn-field"><span>Language there</span><anvil-component type="RepeatingPanel" name="lang_panel" prop:item_template="parapeet.Items.FindChip" prop:role='["pn-chips"]'></anvil-component></div>
+        <div class="pn-field"><span>Places you'll visit</span><anvil-component type="RepeatingPanel" name="place_panel" prop:item_template="parapeet.Items.FindChip" prop:role='["pn-chips"]'></anvil-component></div>
+        <p class="fine">Health and emergency phrases are always included.</p>
+        <div class="ui-row">
+          <anvil-component type="Button" name="start_button" prop:text="Start the countdown" prop:role='["btn", "btn-lg", "btn-primary", "ic-plane"]'></anvil-component>
+          <anvil-component type="Button" name="cancel_button" prop:text="Cancel" prop:role='["btn", "btn-ghost"]'></anvil-component>
+        </div>
+      </section>
+      <section anvil:name="today_part">
+        <div class="pn-head"><div><h2 anvil:dom-node="today_head">Today's five</h2><anvil-component type="Label" name="today_sub" prop:role='["fine-print"]'></anvil-component></div>
+          <anvil-component type="Button" name="play_button" prop:text="Play all five" prop:role='["btn", "ic-play"]'></anvil-component></div>
+        <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="parapeet.Items.TravelRow" prop:role='["pn-rows"]'></anvil-component>
+        <anvil-component type="Label" name="tomorrow" prop:role='["fine-print", "pn-tomorrow"]'></anvil-component>
+        <div class="ui-row pn-trip-tools">
+          <anvil-component type="Button" name="calendar_button" prop:text="Add to my calendar" prop:role='["btn", "ic-calendar"]'></anvil-component>
+          <anvil-component type="Button" name="change_button" prop:text="Change the trip" prop:role='["btn", "ic-edit"]'></anvil-component>
+          <anvil-component type="Button" name="end_button" prop:text="Remove it" prop:role='["btn", "btn-ghost"]'></anvil-component>
+        </div>
+        <anvil-component type="Label" name="saved_note" prop:role='["fine-print"]'></anvil-component>
+      </section>
+      <anvil-component type="parapeet.Components.SpokenMiles" name="miles"></anvil-component>
+      <section class="pn-links">
+        <h2>For the trip</h2>
+        <a href="#pocket"><i class="ic ic-download"></i><span><b>Pocket pack</b>48 phrases with sound on your phone, for the plane and the metro.</span><i class="ic ic-right"></i></a>
+        <a href="#replies"><i class="ic ic-ear"></i><span><b>What they answer back</b>Hear likely answers and catch the word that matters.</span><i class="ic ic-right"></i></a>
+        <a href="#sounds"><i class="ic ic-volume"></i><span><b>Slow, normal, street</b>The same sentence at three speeds, with the sounds that go.</span><i class="ic ic-right"></i></a>
+        <a href="#quebec"><i class="ic ic-leaf"></i><span><b>Québec phrases</b>Local expressions, and when to use them.</span><i class="ic ic-right"></i></a>
+        <a href="#bingo"><i class="ic ic-grid"></i><span><b>Listening bingo</b>Tick what you really heard out there.</span><i class="ic ic-right"></i></a>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -1,0 +1,15 @@
+<div class="ix">
+<article class="pn-sound" anvil:name="row">
+  <div class="pn-speeds" role="group" aria-label="Speed">
+    <button type="button" data-v="slow" anvil:name="b_slow" anvil:on-dom:click="self.pick">Slow</button>
+    <button type="button" data-v="normal" anvil:name="b_normal" anvil:on-dom:click="self.pick">Normal</button>
+    <button type="button" data-v="street" anvil:name="b_street" anvil:on-dom:click="self.pick">Street</button>
+  </div>
+  <div>
+    <anvil-component type="Label" name="text_label" prop:role='["pn-text"]'></anvil-component>
+    <anvil-component type="Label" name="street_label" prop:role='["pn-street"]'></anvil-component>
+    <anvil-component type="Label" name="en_label" prop:role='["fine-print"]'></anvil-component>
+  </div>
+  <ul class="pn-drops" anvil:dom-node="drops"></ul>
+</article>
+</div>

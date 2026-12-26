@@ -12,6 +12,7 @@ import anvil.users
 from anvil.tables import app_tables
 
 from . import common as C
+from . import Travel
 
 
 def _email():
@@ -32,6 +33,7 @@ def delete_account():
         row.delete()
     for row in app_tables.userpoints.search(user=email):
         row.delete()
+    Travel.forget(user)
     for row in app_tables.feedback.search(user=user):
         row["user"] = None
     anvil.users.logout()

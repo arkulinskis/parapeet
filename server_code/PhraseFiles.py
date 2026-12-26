@@ -15,7 +15,7 @@ import anvil.server
 from anvil.tables import app_tables
 
 from . import common as C
-from . import Phrases, langs, tones
+from . import Extras, Phrases, langs, tones
 
 HEAD = ["Lang", "LineID", "CategoryID", "Availability"] + tones.KEYS
 UPLOAD = ("es", "it")
@@ -80,6 +80,10 @@ def admin_upload_phrases(media):
     if not rows:
         return C.fail("The file has no rows.")
     cols = set(k.strip() for k in rows[0].keys() if k)
+    if "Kind" in cols:  # reply sets and Québec phrases: another layout, their own table
+        if len(rows) > MAX_ROWS:
+            return C.fail("Too many rows (%d at most per file)." % MAX_ROWS)
+        return Extras.upload(rows)
     if not {"Lang", "LineID", "Basic"} <= cols:
         return C.fail("The first line must name the columns: Lang, LineID, Basic ... (download the phrases to see the layout).")
     if len(rows) > MAX_ROWS:

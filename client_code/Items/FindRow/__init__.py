@@ -2,7 +2,7 @@ from anvil import *
 import anvil.js
 
 from ._anvil_designer import FindRowTemplate
-from ... import langs, tones
+from ... import langs, moodcheck, router, tones
 
 
 class FindRow(FindRowTemplate):
@@ -27,6 +27,9 @@ class FindRow(FindRowTemplate):
         self.register_label.text = langs.register_text(reg, code)
         self.register_label.visible = bool(reg)
         self.shown = shown
+        trap = moodcheck.trap(text, code, shown)
+        self.trap_label.text = trap
+        self.trap_box.visible = bool(trap)
 
     def _raise(self, what):
         self.parent.raise_event("x-row", what=what, phrase=self.item["phrase"], mood=self.shown)
@@ -42,6 +45,10 @@ class FindRow(FindRowTemplate):
     @handle("moods_button", "click")
     def moods_button_click(self, **event_args):
         self._raise("moods")
+
+    @handle("big_button", "click")
+    def big_button_click(self, **event_args):
+        router.go("big", self.item.get("lang") or langs.DEFAULT, "%d-%s" % (self.item["phrase"]["id"], self.shown))
 
     @handle("open_button", "click")
     def open_button_click(self, **event_args):

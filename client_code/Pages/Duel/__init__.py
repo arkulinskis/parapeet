@@ -32,7 +32,7 @@ class Duel(DuelTemplate):
     win and a review of the five sentences. The answers' options are seeded per card, so both players get the same
     four. Seeds go through game.record_lesson("duel", None, ...) in the link's language (no lesson stars)."""
 
-    def __init__(self, args=(), **properties):
+    def __init__(self, args: tuple = (), **properties):
         super().__init__(**properties)
         self.cards: list = []
         self.queue: list = []
@@ -145,8 +145,9 @@ class Duel(DuelTemplate):
         ex, c = self.queue[self.n], self.cards[self.n]
         self.answered = False
         self.step_label.text = "Card %d of %d" % (self.n + 1, len(self.queue))
-        for i in range(6):
-            node = self.dom_nodes["dot%d" % i]
+        dots = [self.dom_nodes["dot0"], self.dom_nodes["dot1"], self.dom_nodes["dot2"], self.dom_nodes["dot3"],
+                self.dom_nodes["dot4"], self.dom_nodes["dot5"]]
+        for i, node in enumerate(dots):
             node.style.display = "" if i < len(self.queue) else "none"
             node.className = "on" if i == self.n else ("done" if i < self.n else "")
         self.prompt_text.text = ex["prompt"]
@@ -282,7 +283,7 @@ class Duel(DuelTemplate):
         self._update_link()
         link, text = self._link(), self._message()
         nav = window.navigator
-        coarse = bool(window.matchMedia("(pointer: coarse)").matches)
+        coarse = bool(getattr(window.matchMedia("(pointer: coarse)"), "matches"))
         if coarse and nav.get("share"):
             try:
                 nav.share({"title": "Mood Duel on Parapeet", "text": text, "url": link})

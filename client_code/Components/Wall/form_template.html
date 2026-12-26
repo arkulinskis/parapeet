@@ -1,0 +1,35 @@
+---
+custom_component: true
+properties:
+  - name: caption
+    type: string
+    default_value: ""
+    description: One line under the scene (what the plants mean)
+events:
+  - name: pick
+    description: Somebody chose a mood (a pot or a button)
+    parameters:
+      - name: mood
+  - name: bird
+    description: Somebody tapped a bird (say the phrase)
+toolbox_item:
+  title: The gate on the wall (3D)
+  group: Parapeet
+help_text: |
+  One phrase and ten moods as one object (theme/assets/pp-wall.js): two budgies on a parapet, a gate that is shut for the
+  formal "you", ten flowerpots. Call show(mood, text, lang, grow). The buttons under it do the same as the pots.
+---
+<div class="ix pn-wall">
+  <div class="pn-stage" anvil:dom-node="stage" role="img" aria-label="Two budgies on a wall. The mood sets how close they stand; the gate between them is shut for the formal you.">
+    <svg class="nd-still" viewBox="0 0 600 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <g transform="translate(0 40)">
+        <rect x="0" y="190" width="600" height="20" rx="4" fill="#d9cfb4"/><rect x="10" y="212" width="580" height="80" fill="#cbbf9f"/>
+        <path d="M250 70v120M350 70v120" stroke="#a9784a" stroke-width="10"/><rect x="235" y="50" width="130" height="44" rx="4" fill="#fffdf3" stroke="#a9784a" stroke-width="6"/>
+        <g transform="translate(150 190)"><ellipse cx="0" cy="-48" rx="36" ry="46" fill="#36bfda"/><circle cx="8" cy="-98" r="28" fill="#faf6e6"/><path d="M34-100l14 8-14 8z" fill="#ffc83d"/><circle cx="18" cy="-104" r="5" fill="#1e2a5a"/><path d="M-30-40L-66 10l24-6z" fill="#1c7fa3"/></g>
+        <g transform="translate(450 190) scale(-1 1)"><ellipse cx="0" cy="-48" rx="36" ry="46" fill="#f2c531"/><circle cx="8" cy="-98" r="28" fill="#faf6e6"/><path d="M34-100l14 8-14 8z" fill="#ffb020"/><circle cx="18" cy="-104" r="5" fill="#1e2a5a"/><path d="M-30-40L-66 10l24-6z" fill="#3d8f3f"/></g>
+      </g>
+    </svg>
+  </div>
+  <anvil-component type="RepeatingPanel" name="moods_panel" prop:item_template="parapeet.Items.FindChip" prop:role='["pn-moods"]'></anvil-component>
+  <anvil-component type="Label" name="caption_label" prop:role='["fine-print", "pn-wall-cap"]'></anvil-component>
+</div>

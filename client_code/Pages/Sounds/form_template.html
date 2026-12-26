@@ -1,0 +1,20 @@
+<anvil-form layout="parapeet.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pn-wrap">
+      <anvil-component type="parapeet.Components.TravelNav" name="nav" prop:page="sounds"></anvil-component>
+      <h1>Slow, normal, street</h1>
+      <p class="pn-lead">You learned the sentence slowly. The street says it in half the time and drops sounds on the way. Tap the three speeds.</p>
+      <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="parapeet.Items.SoundRow" prop:role='["pn-rows"]'></anvil-component>
+      <section class="pn-try">
+        <h2>Try it on your own sentence</h2>
+        <div class="ui-row pn-type">
+          <anvil-component type="TextBox" name="try_box" prop:role='["pn-typed"]'></anvil-component>
+          <anvil-component type="Button" name="try_button" prop:text="What disappears?" prop:role='["btn"]'></anvil-component>
+        </div>
+        <anvil-component type="Label" name="try_out" prop:role='["pn-try-out"]'></anvil-component>
+        <p class="fine">In writing only. We play a street version only where the sounds were really recorded that way.</p>
+      </section>
+      <p class="fine pn-foot">Computer voices reading the reduced sounds, not a recording from a street. Where the changes come from: <span anvil:dom-node="sources"></span></p>
+    </div>
+  </anvil-block>
+</anvil-form>

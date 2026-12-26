@@ -1,39 +1,69 @@
 <anvil-form layout="parapeet.Layouts.Shell">
   <anvil-block slot="content">
     <div class="page-landing">
-      <section class="lp-hero">
-        <div class="ui-wrap">
-          <div class="lp-copy">
+      <section class="pn-hero">
+        <div class="pn-hero-in">
+          <div class="pn-hero-copy">
             <h1>Say it like you <em>mean</em> it.</h1>
-            <p class="lp-lead">One phrase, ten moods, in French, Spanish or Italian: to your boss, a client, a hothead, a sad friend, your lover, just for a laugh. Swipe through them, hear the difference, then play quick lessons to catch Parapeet, the parakeet who stole your words.</p>
-            <div class="lp-find" role="search">
-              <i class="ic ic-search"></i>
-              <anvil-component type="TextBox" name="find_box" prop:placeholder="What do you need to say? late, sorry, thank you..." prop:role='["lp-find-input"]'></anvil-component>
-              <anvil-component type="Button" name="find_button" prop:text="Find it" prop:role='["btn", "btn-sm", "btn-primary"]'></anvil-component>
-            </div>
+            <p class="lp-lead">One phrase, ten moods, in French, Spanish or Italian. Tap a flowerpot and watch who you're talking to change everything.</p>
             <div class="lp-cta" anvil:name="guest_cta">
               <a class="ui-btn primary lg" href="#play">Start playing, it's free <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg" href="#practice">Swipe the phrasebook</a>
+              <a class="ui-btn lg" href="#trip"><i class="ic ic-plane"></i> I'm leaving soon</a>
             </div>
             <div class="lp-cta" anvil:name="member_cta">
               <a class="ui-btn primary lg" href="#play">Continue your trail <i class="ic ic-arrow"></i></a>
-              <a class="ui-btn lg" href="#practice">Phrasebook</a>
+              <a class="ui-btn lg" href="#trip"><i class="ic ic-plane"></i> Your trip</a>
             </div>
-            <div class="lp-proof">
-              <span><i class="ic ic-check"></i>No account needed to start</span>
-              <span><i class="ic ic-check"></i>Works on your phone</span>
-              <span><i class="ic ic-check"></i>No ads</span>
+            <p class="lp-signup small muted" anvil:name="signup_line">No account needed. To keep your seeds on every device, <a href="#auth/signup">create a free account</a>.</p>
+          </div>
+          <div class="pn-hero-say" aria-live="polite">
+            <anvil-component type="RepeatingPanel" name="lang_tabs" prop:item_template="parapeet.Items.LangChoice" prop:role='["lp-langs"]'></anvil-component>
+            <anvil-component type="Label" name="wall_who" prop:role='["pn-hero-who"]'></anvil-component>
+            <anvil-component type="Label" name="wall_text" prop:role='["pn-hero-text"]'></anvil-component>
+            <anvil-component type="Label" name="wall_en" prop:role='["fine-print"]'></anvil-component>
+            <div class="ui-row">
+              <anvil-component type="Button" name="wall_listen" prop:text="Listen" prop:role='["btn", "btn-sm", "ic-volume"]'></anvil-component>
+              <anvil-component type="Button" name="wall_big" prop:text="Show it big" prop:role='["btn", "btn-sm", "ic-expand"]'></anvil-component>
+              <anvil-component type="Label" name="wall_reg" prop:role='["pn-reg"]'></anvil-component>
             </div>
-            <p class="lp-signup small muted" anvil:name="signup_line">Want to keep your seeds on every device? <a href="#auth/signup">Create a free account</a>.</p>
+          </div>
+        </div>
+        <anvil-component type="parapeet.Components.Wall" name="wall"></anvil-component>
+      </section>
+
+      <section class="lp-section pn-findband">
+        <div class="ui-wrap nd-split">
+          <div>
+            <h2>What do you need to say?</h2>
+            <p class="muted">Late, sorry, thank you, no: type it in English and say who's listening. You also hear when a line would sound rude, and what to say instead.</p>
+            <div class="lp-find" role="search">
+              <i class="ic ic-search"></i>
+              <anvil-component type="TextBox" name="find_box" prop:placeholder="late, sorry, thank you..." prop:role='["lp-find-input"]'></anvil-component>
+              <anvil-component type="Button" name="find_button" prop:text="Find it" prop:role='["btn", "btn-sm", "btn-primary"]'></anvil-component>
+            </div>
+            <a class="ui-btn" href="#practice">Swipe the phrasebook <i class="ic ic-arrow"></i></a>
           </div>
           <div class="lp-demo">
-            <anvil-component type="RepeatingPanel" name="lang_tabs" prop:item_template="parapeet.Items.LangChoice" prop:role='["lp-langs"]'></anvil-component>
             <div class="lp-phone">
               <div class="lp-phone-top"><span class="lp-phone-q">"Could you lend me your pen?"</span><span class="small muted">in 10 moods</span></div>
               <anvil-component type="parapeet.Components.PhraseCard" name="demo_card" prop:keys="false"></anvil-component>
               <div class="lp-demo-hint"><i class="ic ic-left"></i> swipe <i class="ic ic-right"></i> · tap to flip</div>
             </div>
             <div class="lp-demo-bird"><anvil-component type="parapeet.Components.Bird" name="hero_bird" prop:mood="talk" prop:size="104"></anvil-component></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section pn-tripband">
+        <div class="ui-wrap">
+          <div class="lp-head"><h2>Leaving in two weeks?</h2><p>Five phrases a day until you go. Then everything you need in your pocket, with no signal.</p></div>
+          <div class="pn-links pn-two">
+            <a href="#trip"><i class="ic ic-calendar"></i><span><b>Trip countdown</b>Your date, your places, five phrases a day.</span><i class="ic ic-right"></i></a>
+            <a href="#pocket"><i class="ic ic-download"></i><span><b>Offline pocket pack</b>48 phrases with sound, saved on your phone. Free.</span><i class="ic ic-right"></i></a>
+            <a href="#replies"><i class="ic ic-ear"></i><span><b>What they answer back</b>Three likely answers. Catch the word that matters.</span><i class="ic ic-right"></i></a>
+            <a href="#sounds"><i class="ic ic-volume"></i><span><b>Slow, normal, street</b>Why "je ne sais pas" sounds like "chais pas".</span><i class="ic ic-right"></i></a>
+            <a href="#quebec"><i class="ic ic-leaf"></i><span><b>Québec phrases</b>Dîner is lunch. Tuques, chums and dépanneurs explained.</span><i class="ic ic-right"></i></a>
+            <a href="#bingo"><i class="ic ic-grid"></i><span><b>Listening bingo</b>Tick what you really heard out there.</span><i class="ic ic-right"></i></a>
           </div>
         </div>
       </section>
@@ -49,9 +79,9 @@
         <div class="ui-wrap">
           <div class="lp-head"><h2>How it works</h2><p>Five minutes a day. No textbook, no grammar tables: real phrases for real situations at work and at home.</p></div>
           <div class="lp-steps">
-            <div class="ui-card lp-step"><i class="ic ic-cards lp-step-ic"></i><h3>Swipe the moods</h3><p class="muted">Each card is one phrase. Swipe sideways to hear it said to your boss, a client or your partner. Swipe up for the next one. The words that change are highlighted.</p></div>
-            <div class="ui-card lp-step"><i class="ic ic-trail lp-step-ic"></i><h3>Play short lessons</h3><p class="muted">Guess the mood, pick the meaning, build the sentence from word tiles, listen and choose, then say it out loud. Wrong answers come back at the end.</p></div>
-            <div class="ui-card lp-step"><i class="ic ic-feather lp-step-ic"></i><h3>Catch Parapeet</h3><p class="muted">Every right answer earns seeds. Keep your streak, hit your daily goal, collect badges. At 3,000 seeds, Parapeet is caught and your words are back.</p></div>
+            <div class="lp-step pn-open"><i class="ic ic-cards lp-step-ic"></i><h3>Swipe the moods</h3><p class="muted">Each card is one phrase. Swipe sideways to hear it said to your boss, a client or your partner. Swipe up for the next one. The words that change are highlighted.</p></div>
+            <div class="lp-step pn-open"><i class="ic ic-trail lp-step-ic"></i><h3>Play short lessons</h3><p class="muted">Guess the mood, pick the meaning, build the sentence from word tiles, listen and choose, then say it out loud. Wrong answers come back at the end.</p></div>
+            <div class="lp-step pn-open"><i class="ic ic-feather lp-step-ic"></i><h3>Catch Parapeet</h3><p class="muted">Every right answer earns seeds. Keep your streak, hit your daily goal, collect badges. At 3,000 seeds, Parapeet is caught and your words are back.</p></div>
           </div>
         </div>
       </section>
@@ -59,15 +89,15 @@
       <section class="lp-section">
         <div class="ui-wrap">
           <div class="lp-head"><h2>Built like a game</h2></div>
-          <div class="ui-grid lp-feats">
-            <div class="ui-card lp-feature"><i class="ic ic-seed"></i><h3>Seeds and a daily goal</h3><p>Pick Casual, Regular, Serious or Intense. Reach it for 10 bonus seeds.</p></div>
-            <div class="ui-card lp-feature"><i class="ic ic-flame"></i><h3>Streaks</h3><p>Practise every day and watch the flame grow. It's your own midnight, not ours.</p></div>
-            <div class="ui-card lp-feature"><i class="ic ic-trophy"></i><h3>15 badges</h3><p>Diplomat, Peacemaker, Romantic, Class clown, Mood ring... each one for a different side of the language.</p></div>
-            <div class="ui-card lp-feature"><i class="ic ic-mic"></i><h3>Say it out loud</h3><p>Your browser listens and tells you how close you were. Record yourself and compare.</p></div>
-            <div class="ui-card lp-feature"><i class="ic ic-headphones"></i><h3>Hands-free lessons</h3><p>English, pause, the phrase, pause: listen and repeat on the bus or while you cook.</p></div>
-            <div class="ui-card lp-feature"><i class="ic ic-target"></i><h3>Weak spots</h3><p>Parapeet remembers what you miss and brings it back at the right time.</p></div>
-            <div class="ui-card lp-feature"><i class="ic ic-bookmark"></i><h3>Your phrasebook</h3><p>Save any card, add your own phrases, then quiz yourself on them.</p></div>
-            <div class="ui-card lp-feature"><i class="ic ic-sparkle"></i><h3>Formal or familiar?</h3><p>Tu or vous, tú or usted, tu or Lei: every card shows which one it is, and which words carry the mood.</p></div>
+          <div class="pn-feats">
+            <div class="pn-feat"><i class="ic ic-seed"></i><h3>Seeds and a daily goal</h3><p>Pick Casual, Regular, Serious or Intense. Reach it for 10 bonus seeds.</p></div>
+            <div class="pn-feat"><i class="ic ic-flame"></i><h3>Streaks</h3><p>Practise every day and watch the flame grow. It's your own midnight, not ours.</p></div>
+            <div class="pn-feat"><i class="ic ic-trophy"></i><h3>15 badges</h3><p>Diplomat, Peacemaker, Romantic, Class clown, Mood ring... each one for a different side of the language.</p></div>
+            <div class="pn-feat"><i class="ic ic-mic"></i><h3>Say it out loud</h3><p>Your browser listens and tells you how close you were. Record yourself and compare.</p></div>
+            <div class="pn-feat"><i class="ic ic-headphones"></i><h3>Hands-free lessons</h3><p>English, pause, the phrase, pause: listen and repeat on the bus or while you cook.</p></div>
+            <div class="pn-feat"><i class="ic ic-target"></i><h3>Weak spots</h3><p>Parapeet remembers what you miss and brings it back at the right time.</p></div>
+            <div class="pn-feat"><i class="ic ic-bookmark"></i><h3>Your phrasebook</h3><p>Save any card, add your own phrases, then quiz yourself on them.</p></div>
+            <div class="pn-feat"><i class="ic ic-sparkle"></i><h3>Formal or familiar?</h3><p>Tu or vous, tú or usted, tu or Lei: every card shows which one it is, and which words carry the mood.</p></div>
           </div>
         </div>
       </section>
@@ -77,7 +107,6 @@
           <div class="lp-story">
             <anvil-component type="parapeet.Components.Bird" name="story_bird" prop:mood="wow" prop:size="170"></anvil-component>
             <div>
-              <div class="eyebrow">The story</div>
               <h2>A klepto parakeet stole your words</h2>
               <p>Once upon a time, a mischievous blue parakeet named Parapeet discovered he could steal knowledge. One day he swooped down on you and pecked away every phrase you knew, in French, Spanish and Italian. Now you're on his trail, phrase by phrase, seed by seed.</p>
               <p class="muted">We want swipers, actors, haters, lovers. Passion is what this will take.</p>
@@ -91,9 +120,9 @@
         <div class="ui-wrap">
           <div class="lp-head"><h2>Who it's for</h2></div>
           <div class="lp-for">
-            <div class="ui-card"><h3>You know the basics</h3><p class="muted">You can order a coffee and follow a slow conversation. Now you want to sound natural, polite or warm when it counts.</p></div>
-            <div class="ui-card"><h3>You work in another language</h3><p class="muted">Meetings, clients, a demanding boss, a stressed colleague: the water cooler, the presentation and the board room are all here.</p></div>
-            <div class="ui-card"><h3>You live in another language</h3><p class="muted">In Montréal, Madrid, Rome or Buenos Aires, with a partner, friends and neighbours. The tender and the silly moods are for them.</p></div>
+            <div class="pn-open"><h3>You know the basics</h3><p class="muted">You can order a coffee and follow a slow conversation. Now you want to sound natural, polite or warm when it counts.</p></div>
+            <div class="pn-open"><h3>You work in another language</h3><p class="muted">Meetings, clients, a demanding boss, a stressed colleague: the water cooler, the presentation and the board room are all here.</p></div>
+            <div class="pn-open"><h3>You live in another language</h3><p class="muted">In Montréal, Madrid, Rome or Buenos Aires, with a partner, friends and neighbours. The tender and the silly moods are for them.</p></div>
           </div>
         </div>
       </section>
@@ -102,11 +131,12 @@
         <div class="ui-wrap">
           <div class="lp-head"><h2>Questions</h2></div>
           <div class="lp-faq">
-            <details><summary>Is Parapeet free?</summary><p>Yes. You can play right away without an account; the sample phrases and every game feature are free. A free account unlocks more phrases and keeps your seeds, streak and phrasebook on every device.</p></details>
+            <details><summary>Is Parapeet free?</summary><p>Yes. You can play right away without an account; the sample phrases and every game feature are free, and so is the pocket pack for your trip. A free account unlocks more phrases and keeps your seeds, streak and phrasebook on every device.</p></details>
             <details><summary>Which languages can I learn?</summary><p>French, Spanish and Italian: the same phrases in the same ten moods. Tap the little flag at the top to switch. Your seeds, streak and badges come with you; each language keeps its own lessons and saved phrases.</p></details>
             <details><summary>What level do I need?</summary><p>Parapeet is for people who already know some of the language (around A2 to B2) and want to sound natural in different situations. Every card has the English on the back.</p></details>
             <details><summary>Which French, Spanish and Italian?</summary><p>Standard, everyday language that works everywhere: French for France and Québec (the speech check listens for Canadian French), neutral Spanish for Spain and Latin America ("ustedes", no "vosotros"), and standard Italian with the formal "Lei" written with a capital L so you can spot it.</p></details>
             <details><summary>What does Parapeet do with my voice?</summary><p>Record me keeps your recording in your browser only; it is never uploaded. Say it uses your browser's speech recognition, which in some browsers (like Chrome) is run by the browser maker online. Details are in Privacy &amp; Terms.</p></details>
+            <details><summary>Does it work without a connection?</summary><p>The travel pages do. Open the pocket pack while you're connected and tap Save: 48 phrases, their sound, likely answers and your trip stay on the device. Lessons and the full phrasebook need a connection.</p></details>
             <details><summary>Does it work on my phone?</summary><p>Yes, in any modern browser. Swipe the cards with your thumb, and add Parapeet to your home screen to open it like an app.</p></details>
             <details><summary>How is this different from other language apps?</summary><p>Most apps teach you one way to say something. Parapeet teaches the same sentence in ten moods, so you learn tone, politeness and feeling, not just words.</p></details>
           </div>

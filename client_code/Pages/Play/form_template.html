@@ -27,40 +27,26 @@
         <a class="ui-btn primary sm" href="#auth/signup">Join free</a>
       </div>
 
+      <anvil-component type="parapeet.Components.SpokenMiles" name="miles"></anvil-component>
+
       <div class="pl-grid">
         <div class="pl-units">
           <anvil-component type="RepeatingPanel" name="units_panel" prop:item_template="parapeet.Items.UnitPath" prop:role='["pl-unit-list"]'></anvil-component>
         </div>
         <aside class="pl-side">
-          <div class="ui-card pl-card">
-            <h3><i class="ic ic-target"></i> Weak spots</h3>
-            <anvil-component type="Label" name="review_text" prop:role='["fine-print"]'></anvil-component>
-            <anvil-component type="Button" name="review_button" prop:text="Practise weak spots" prop:role='["btn", "btn-block", "ic-bolt"]'></anvil-component>
-          </div>
-          <div class="ui-card pl-card pl-card-call">
-            <h3><i class="ic ic-phone"></i> Practise a call</h3>
-            <p class="small muted">Your boss, a client or your partner calls. Answer out loud from memory, no text to read.</p>
-            <a class="ui-btn primary block" href="#call">Take a call <i class="ic ic-arrow"></i></a>
-          </div>
-          <div class="ui-card pl-card">
-            <h3><i class="ic ic-search"></i> Find a phrase</h3>
-            <p class="small muted">What do you need to say, and to whom? Late, sorry, thank you... said to the right person.</p>
-            <a class="ui-btn block" href="#find">Find a phrase <i class="ic ic-arrow"></i></a>
-          </div>
-          <div class="ui-card pl-card">
-            <h3><i class="ic ic-duel"></i> Challenge a friend</h3>
-            <p class="small muted">Five sentences: can they tell a boss from a lover? Play a Mood Duel and send the link.</p>
-            <a class="ui-btn block" href="#duel">Start a Mood Duel <i class="ic ic-arrow"></i></a>
-          </div>
-          <div class="ui-card pl-card">
-            <h3><i class="ic ic-cards"></i> Swipe the phrasebook</h3>
-            <p class="small muted">Every phrase in ten moods. Swipe sideways to change the mood, up for the next phrase.</p>
-            <a class="ui-btn block" href="#practice">Open the phrasebook <i class="ic ic-arrow"></i></a>
-          </div>
-          <div class="ui-card pl-card">
-            <h3><i class="ic ic-trophy"></i> Badges</h3>
-            <anvil-component type="Label" name="badges_text" prop:role='["fine-print"]'></anvil-component>
-            <a class="small" href="#progress">See them all <i class="ic ic-arrow"></i></a>
+          <div class="pn-links pn-playlinks">
+            <div class="pn-weak">
+              <h2>Weak spots</h2>
+              <anvil-component type="Label" name="review_text" prop:role='["fine-print"]'></anvil-component>
+              <anvil-component type="Button" name="review_button" prop:text="Practise weak spots" prop:role='["btn", "ic-bolt"]'></anvil-component>
+            </div>
+            <a href="#trip"><i class="ic ic-plane"></i><span><b anvil:dom-node="trip_head">Going somewhere?</b><span anvil:dom-node="trip_text">Give the date and get five phrases a day.</span></span><i class="ic ic-right"></i></a>
+            <a href="#call"><i class="ic ic-phone"></i><span><b>Practise a call</b>Your boss, a client or your partner calls. Answer from memory.</span><i class="ic ic-right"></i></a>
+            <a href="#find"><i class="ic ic-search"></i><span><b>Find a phrase</b>What do you need to say, and to whom?</span><i class="ic ic-right"></i></a>
+            <a href="#replies"><i class="ic ic-ear"></i><span><b>What they answer back</b>Hear three likely answers, catch the word that matters.</span><i class="ic ic-right"></i></a>
+            <a href="#duel"><i class="ic ic-duel"></i><span><b>Challenge a friend</b>Five sentences: can they tell a boss from a lover?</span><i class="ic ic-right"></i></a>
+            <a href="#practice"><i class="ic ic-cards"></i><span><b>Swipe the phrasebook</b>Every phrase in ten moods.</span><i class="ic ic-right"></i></a>
+            <a href="#progress"><i class="ic ic-trophy"></i><span><b>Badges</b><anvil-component type="Label" name="badges_text" prop:role='["fine-print"]'></anvil-component></span><i class="ic ic-right"></i></a>
           </div>
         </aside>
       </div>

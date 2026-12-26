@@ -1,7 +1,7 @@
 from anvil import *
 
 from ._anvil_designer import PlayTemplate
-from ... import game, gamerules as G, phrases, router, state, tones
+from ... import game, gamerules as G, phrases, plan, router, state, tones, trip
 
 
 class Play(PlayTemplate):
@@ -39,6 +39,11 @@ class Play(PlayTemplate):
         self.guest_note.visible = not state.me()
         self.guest_text.text = ("Playing as a guest: your seeds stay in this browser. A free account keeps them on every "
                                 "device%s." % (" and unlocks %d more phrases" % locked if locked else ""))
+        t = trip.get()["trip"]
+        left = plan.days_left(t, trip.today()) if t else -1
+        if left >= 0:
+            self.dom_nodes["trip_head"].textContent = "You leave today" if left == 0 else "%s to go" % state.plural(left, "day")
+            self.dom_nodes["trip_text"].textContent = "Today's five phrases are waiting."
         units = []
         for u in phrases.unit_numbers():
             info = phrases.unit_info(u)

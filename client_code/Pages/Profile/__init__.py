@@ -3,7 +3,7 @@ from anvil import *
 from ._anvil_designer import ProfileTemplate
 import anvil.server
 
-from ... import auth, router, state
+from ... import auth, lifetime, router, state
 from anvil.js import window
 
 
@@ -14,6 +14,9 @@ class Profile(ProfileTemplate):
         super().__init__(**properties)
         self._show_me()
         self._show_theme()
+        s = lifetime.status()
+        self.lifetime_link.visible = lifetime.gate_on()
+        self.dom_nodes["lifetime_text"].textContent = "Lifetime access" + (": you have it" if lifetime.unlocked() else " · $%s once" % s.get("price"))
         self.sfx_box.checked = state.store_get("sfx", True) is not False
         self.speed_drop.items = [("Slower", 0.8), ("Normal", 1), ("A bit faster", 1.15)]
         speed = state.store_get("speed", 1) or 1
@@ -81,6 +84,9 @@ class Profile(ProfileTemplate):
     def reset_button_click(self, **event_args):
         r = auth.reset(state.me()["email"])
         state.toast(r["message"], "ok")
+
+    def lifetime_click(self, event):
+        lifetime.offer()
 
     def feedback_click(self, event):
         state.feedback()

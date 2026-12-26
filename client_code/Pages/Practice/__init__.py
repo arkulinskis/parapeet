@@ -5,7 +5,7 @@ import anvil.js
 import anvil.server
 
 from ._anvil_designer import PracticeTemplate
-from ... import game, langs, phrases, pp, router, state, tones
+from ... import game, gamerules as G, langs, phrases, pocket, pp, router, state, street, tones
 
 SAY_PASS = 0.75  # how close the recognised speech must be to the phrase (0..1)
 
@@ -32,11 +32,23 @@ class Practice(PracticeTemplate):
         unit = phrase["cat"] if phrase else (state.store_get("practice_unit", None) or (self._units[0] if self._units else 1))
         if unit not in self._units and self._units:
             unit = self._units[0]
+        self._grow = self._garden()
         self._open_unit(unit, phrase["id"] if phrase else None, mood or "Basic")
         locked = phrases.locked_total("signup")
         self.more_box.visible = bool(locked) and not state.me()
         self.more_label.text = "%d more phrases waiting" % locked
         self._show_today()
+
+    def _garden(self):
+        """How high each mood's flower stands on the wall: this learner's own strength over every phrase they can open."""
+        prog, out = game.progress(), {}
+        for k in tones.KEYS:
+            ids = [p["id"] for p in phrases.all_phrases() if p["fr"].get(k)]
+            out[k] = sum(G.strength(prog, i, k, self._lang) for i in ids) / (5.0 * len(ids)) if ids else 0
+        started = [k for k in tones.KEYS if out[k] > 0]
+        self.wall.caption = ("Each flower is a mood. It grows with every right answer in that mood: %d of 10 have started." % len(started)
+                             if started else "Each flower is a mood. Practise one and it starts to grow.")
+        return dict((k, (0.12 + 0.88 * v ** 0.5) if v else 0) for k, v in out.items())
 
     # ---- data
     def _open_unit(self, unit, line_id=None, mood="Basic"):
@@ -82,6 +94,14 @@ class Practice(PracticeTemplate):
         self.neutral_box.visible = mood != "Basic"
         self.neutral_text.text = p["fr"].get("Basic") or ""
         self._mood_buttons(st["tone"])
+        text = p["fr"].get(mood) or ""
+        self.wall.show(mood, text, self._lang, self._grow)
+        if st.get("reason") != "flip":
+            self.mood_check.show(p, mood, text, self._lang)
+            heard = street.written(text, self._lang)
+            self.street_box.visible = bool(heard)
+            self.street_text.text = ", ".join("%s sounds like %s" % (a, b) for a, b, why in heard)
+            self.answer_button.enabled = bool(pocket.replies("%d-%s" % (p["id"], mood), self._lang))
         self._card_marks()
         self.prev_phrase.enabled = self.dock_prev.enabled = st["index"] > 0
         if st.get("reason") != "flip":
@@ -119,6 +139,8 @@ class Practice(PracticeTemplate):
             self.layout.refresh_stats()
 
     def _reward(self, res, what):
+        self._grow = self._garden()
+        self.wall.show(self._mood(), self._phrase()["fr"].get(self._mood()) or "", self._lang, self._grow)
         if res.get("seeds"):
             pp.sfx("good")
             state.toast("+%d seeds · %s" % (res["seeds"], what), "ok")
@@ -285,7 +307,7 @@ class Practice(PracticeTemplate):
             return
         if pp.recording():
             pp.record_stop()
-            self.record_button.text, self.record_button.role = "Record me", ["tool", "ic-record"]
+            self.record_button.text, self.record_button.role = "Record me", ["btn", "btn-sm", "btn-ghost", "ic-record"]
             self.card.mark("pc-recording", False)
             self.mine_button.enabled = pp.has_recording()
             if pp.has_recording():
@@ -296,7 +318,7 @@ class Practice(PracticeTemplate):
             state.toast({"denied": "Your browser blocked the microphone. Allow it in the address bar, then try again.",
                          "unsupported": "This browser can't record sound."}.get(r, "The microphone didn't start."), "error")
             return
-        self.record_button.text, self.record_button.role = "Stop", ["tool", "ic-stop", "on", "rec"]
+        self.record_button.text, self.record_button.role = "Stop", ["btn", "btn-sm", "ic-stop", "on", "rec"]
         self.card.mark("pc-recording", True)
 
     @handle("mine_button", "click")
@@ -313,6 +335,38 @@ class Practice(PracticeTemplate):
         picked = alert(CompareMoods(phrase=p, mood=self._mood()), buttons=[], role="app-dialog", large=True)
         if picked:
             self.card.go(self._st["index"], picked, "left")
+
+    # ---- the wall, the listener check, and what to do with the phrase out there
+    @handle("wall", "pick")
+    def wall_pick(self, mood=None, **event_args):
+        if self._cards and not self._looping:
+            self.card.go(self._st["index"], mood, "left")
+
+    @handle("wall", "bird")
+    def wall_bird(self, **event_args):
+        self.listen_button_click()
+
+    @handle("mood_check", "go")
+    def mood_check_go(self, mood=None, **event_args):
+        self.wall_pick(mood=mood)
+
+    def _ref(self):
+        return "%d-%s" % (self._phrase()["id"], self._mood())
+
+    @handle("big_button", "click")
+    def big_button_click(self, **event_args):
+        if self._phrase():
+            router.go("big", self._lang, self._ref())
+
+    @handle("answer_button", "click")
+    def answer_button_click(self, **event_args):
+        if self._phrase():
+            router.go("replies", self._ref(), "card")
+
+    @handle("postcard_button", "click")
+    def postcard_button_click(self, **event_args):
+        if self._phrase():
+            router.go("card", "new", self._lang, self._ref())
 
     # ---- hands-free lesson
     @handle("handsfree_button", "click")
@@ -335,7 +389,7 @@ class Practice(PracticeTemplate):
         anvil.js.window.PP.musicStop()
         pp.wake(False)
         self.hf_bar.visible = False
-        self.handsfree_button.role = ["tool", "ic-headphones"]
+        self.handsfree_button.role = ["btn", "btn-sm", "btn-ghost", "ic-headphones"]
         self.handsfree_button.text = "Hands-free"
 
     def _loop(self, opts):
@@ -344,7 +398,7 @@ class Practice(PracticeTemplate):
         self._looping = True
         pp.wake(True)
         self.hf_bar.visible = True
-        self.handsfree_button.role = ["tool", "ic-stop", "on"]
+        self.handsfree_button.role = ["btn", "btn-sm", "ic-stop", "on"]
         self.handsfree_button.text = "Stop"
         if opts.get("music"):
             urls = [anvil.server.call_s("get_music", str(n)) for n in (1, 2, 3)]

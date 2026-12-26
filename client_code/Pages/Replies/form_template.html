@@ -1,0 +1,22 @@
+<anvil-form layout="parapeet.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pn-wrap">
+      <anvil-component type="parapeet.Components.TravelNav" name="nav" prop:page="replies"></anvil-component>
+      <section anvil:name="drill_part" class="pn-drillpage">
+        <a class="ui-btn ghost sm" href="#replies" anvil:name="back"><i class="ic ic-left"></i><span anvil:dom-node="back_text">All phrases</span></a>
+        <anvil-component type="parapeet.Components.ReplyDrill" name="drill"></anvil-component>
+        <anvil-component type="Button" name="next_set" prop:text="Another phrase" prop:role='["btn", "ic-right"]'></anvil-component>
+      </section>
+      <section anvil:name="list_part">
+        <h1>What will they answer?</h1>
+        <p class="pn-lead">You asked your question. Now somebody talks back, fast. Pick a phrase, hear three likely answers and catch the word that matters.</p>
+        <p class="pn-none" anvil:name="missing">There are no answers for that phrase yet. These have some:</p>
+        <anvil-component type="RepeatingPanel" name="sets_panel" prop:item_template="parapeet.Items.SetRow" prop:role='["pn-rows"]'></anvil-component>
+        <div class="pn-more" anvil:name="more">
+          <anvil-component type="Label" name="more_text"></anvil-component>
+          <anvil-component type="Button" name="more_button" prop:text="See what's in it" prop:role='["btn", "btn-sm"]'></anvil-component>
+        </div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

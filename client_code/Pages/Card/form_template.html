@@ -1,0 +1,41 @@
+<anvil-form layout="parapeet.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pn-wrap pn-cardpage">
+      <div class="pn-post-grid">
+        <article class="pn-post" anvil:name="post">
+          <div class="pn-post-main">
+            <anvil-component type="Label" name="text_label" prop:role='["pn-post-text"]'></anvil-component>
+            <anvil-component type="Label" name="en_label" prop:role='["pn-post-en"]'></anvil-component>
+            <anvil-component type="Button" name="play_button" prop:text="Hear it" prop:role='["btn", "btn-primary", "ic-play"]'></anvil-component>
+            <anvil-component type="Label" name="reg_label" prop:role='["pn-post-reg"]'></anvil-component>
+          </div>
+          <div class="pn-post-side">
+            <div class="pn-stamp"><anvil-component type="parapeet.Components.Bird" name="bird" prop:mood="happy" prop:size="70"></anvil-component></div>
+            <anvil-component type="Label" name="note_label" prop:role='["pn-post-note"]'></anvil-component>
+            <anvil-component type="Label" name="from_label" prop:role='["pn-post-from"]'></anvil-component>
+          </div>
+        </article>
+        <section anvil:name="write_part">
+          <h1>Send it as a postcard</h1>
+          <p class="pn-lead">Your friend opens a link and hears the phrase. No account, nothing about you except what you write here.</p>
+          <label class="pn-field"><span>From</span><anvil-component type="TextBox" name="from_box" prop:placeholder="Your first name, or leave it out"></anvil-component></label>
+          <label class="pn-field"><span>A few words</span><anvil-component type="TextArea" name="note_box" prop:placeholder="Say this at the bakery for me" prop:role='["pn-note-box"]'></anvil-component></label>
+          <anvil-component type="Label" name="left_label" prop:role='["fine-print"]'></anvil-component>
+          <div class="ui-row">
+            <anvil-component type="Button" name="share_button" prop:text="Share the postcard" prop:role='["btn", "btn-lg", "btn-primary", "ic-share"]'></anvil-component>
+            <a class="ui-btn ghost" anvil:name="look" target="_blank" rel="noopener">See it as they will</a>
+          </div>
+          <anvil-component type="TextBox" name="link_box" prop:role='["pn-link"]'></anvil-component>
+        </section>
+        <section anvil:name="read_part">
+          <h1 anvil:dom-node="read_head">A phrase for you</h1>
+          <anvil-component type="Label" name="read_text" prop:role='["pn-lead"]'></anvil-component>
+          <div class="ui-row">
+            <a class="ui-btn primary lg" href="#landing">See it in ten moods</a>
+            <a class="ui-btn lg" href="#pocket">Travel phrases with sound</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

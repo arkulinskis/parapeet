@@ -34,7 +34,18 @@
     await until(() => $('.note-edit'), 'save dialog');
     $('.note-edit .anvil-role-btn-primary button').click();
     await until(() => !$('.note-edit'), 'saved');
-    window.SEED = { home: '#play' };
+    // a trip, a few known phrases and bingo ticks, so the travel pages show a real state
+    const day = (n) => { const d = new Date(Date.now() + n * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    window.UI_READY = false; location.hash = '#trip';
+    await until(() => window.UI_READY && $('.pn-date'), 'trip');
+    $('.pn-date').value = day(12);
+    $$('.pn-setup .anvil-role-btn-primary button')[0].click();
+    await until(() => vis($('.pn-count')), 'countdown');
+    (await until(() => $$('.pn-row button').find((b) => /I know it/.test(b.textContent) && vis(b)), 'phrases of the day')).click(); await sleep(800);
+    window.UI_READY = false; location.hash = '#bingo/fr';
+    await until(() => window.UI_READY && $$('.pn-cell').length === 16, 'bingo');
+    for (const n of [0, 1, 2, 9]) { $$('.pn-cell')[n].click(); await sleep(400); }
+    window.SEED = { home: '#play', practice: '#practice/1/boss' };
     return window.SEED;
   } catch (e) {
     return { error: String(e && e.message || e) };

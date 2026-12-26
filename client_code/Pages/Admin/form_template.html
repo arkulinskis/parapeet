@@ -21,6 +21,10 @@
         </div>
       </div>
 
+      <div anvil:name="overview_sales" class="pn-sales">
+        <anvil-component type="Button" name="lifetime_button" prop:text="Lifetime sales ($19)" prop:role='["btn"]'></anvil-component>
+      </div>
+
       <div anvil:name="feedback_part">
         <div class="ui-row ad-filter">
           <div class="ui-seg">
@@ -57,6 +61,8 @@
             <anvil-component type="Button" name="download_button" prop:text="Download all phrases (CSV)" prop:role='["btn", "ic-download"]'></anvil-component>
             <anvil-component type="FileLoader" name="upload_loader" prop:text="Upload Spanish / Italian (CSV)" prop:role='["btn", "btn-primary"]' prop:file_types=".csv,text/csv"></anvil-component>
           </div>
+          <p class="muted small">The same button takes answer sets ("What they answer back") and Québec phrases: a file whose first line starts with <b>Kind,Key,Lang,LineID,Mood,Access,Text,Word,English,Note,Standard,Register,Source</b>. Access <b>free</b> is for everyone, <b>paid</b> for the one-time unlock. They go to their own table; no phrase is changed.</p>
+          <anvil-component type="Label" name="c_extras" prop:role='["fine-print"]'></anvil-component>
           <anvil-component type="Label" name="upload_result" prop:role='["fine-print"]' prop:visible="false"></anvil-component>
         </div>
         <div class="ui-grid two">

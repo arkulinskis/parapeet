@@ -4,7 +4,7 @@ import anvil.media
 import anvil.server
 
 from ._anvil_designer import AdminTemplate
-from ... import phrases, state
+from ... import phrases, pocket, state
 
 TABS = ["overview", "feedback", "users", "content"]
 
@@ -24,6 +24,7 @@ class Admin(AdminTemplate):
         for name in TABS:
             parts[name].visible = name == self.tab
             tabs[name].classes["on"] = name == self.tab
+        self.overview_sales.visible = self.tab == "overview"
         self.feedback_panel.add_event_handler("x-changed", self._feedback_changed)
         getattr(self, "_" + self.tab)()
 
@@ -34,6 +35,11 @@ class Admin(AdminTemplate):
         self.s_admins_label.text = "admin" if d["admins"] == 1 else "admins"
         self.s_feedback.text, self.s_phrases.text = str(d["feedback_new"]), str(d["phrases"])
         self.s_learners.text, self.s_lessons.text, self.s_notes.text = str(d["learners"]), str(d["lessons"]), str(d["notes"])
+
+    @handle("lifetime_button", "click")
+    def lifetime_button_click(self, **event_args):
+        from ...Dialogs.LifetimeSales import LifetimeSales
+        alert(LifetimeSales(), buttons=[], role="app-dialog", large=True)
 
     # ---- feedback
     def _feedback(self):
@@ -104,6 +110,10 @@ class Admin(AdminTemplate):
             lines.append("%s: %s%s · %s" % (x["name"], state.plural(x["phrases"], "phrase"), todo,
                                             state.plural(x["voices"], "recorded voice")))
         self.c_langs.text = "\n".join(lines)
+        x = d.get("extras") or {}
+        self.c_extras.text = ("Uploaded so far: %s, %s (%d of them paid)." % (
+            state.plural(x["reply"], "answer set"), state.plural(x["quebec"], "Québec phrase"), x["paid"]) if x.get("ready") else
+            "The table phrase_extras isn't there yet: accept the Schema Mismatch alert in the Anvil editor first.")
 
     @handle("download_button", "click")
     def download_button_click(self, **event_args):
@@ -120,6 +130,13 @@ class Admin(AdminTemplate):
         if not r.get("ok"):
             self.upload_result.text = "Nothing saved. " + "\n".join(r.get("problems") or [r.get("error") or "That didn't work."])
             state.toast(r.get("error") or "That didn't work.", "error")
+            return
+        if r.get("extras"):
+            self.upload_result.text = "Saved: %d added, %d updated.%s" % (
+                r["added"], r["updated"], ("\nNot saved:\n" + "\n".join(r["problems"])) if r["problems"] else "")
+            state.toast("Sets saved: %d added, %d updated" % (r["added"], r["updated"]), "ok")
+            pocket.reset()
+            self._content()
             return
         done = ", ".join("%d %s" % (n, {"es": "Spanish", "it": "Italian"}.get(c, c)) for c, n in sorted(r["by_lang"].items()))
         text = "Saved: %d added, %d updated (%s). %d French / English rows skipped." % (

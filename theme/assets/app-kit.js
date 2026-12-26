@@ -16,6 +16,14 @@
     set: function (k, v) { try { localStorage.setItem(UI.config.key + '.' + k, JSON.stringify(v)); } catch (e) {} }
   };
   UI.ICONS = {
+    train: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4M9 3v8"/><path d="M8.5 14h.01M15.5 14h.01"/>',
+    bed: '<path d="M3 19V6M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-8v6"/><circle cx="6.5" cy="11.5" r="1.8"/>',
+    bag: '<path d="M5 8h14l1 12H4z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/>',
+    cross: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+    plane: '<path d="M10.5 13.5 3 11l1.5-1.5 7 .5L16 5.5a1.8 1.8 0 0 1 2.5 2.5L14 12.5l.5 7L13 21z"/><path d="M6.5 15.5 4 16l4 4 .5-2.5"/>',
+    rotate: '<rect x="8" y="3" width="8" height="13" rx="1.5"/><path d="M4 13a8 8 0 0 0 14 5.5M18 22v-3.5h-3.5"/>',
+    expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    postcard: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 8v8M15 9h3v3h-3zM15 15h3M6 9h3M6 12h3M6 15h3"/>',
     leaf: '<path d="M5 19c0-8.5 5.5-14 15-15-.8 9.5-6.5 15-15 15z"/><path d="M5 19 13.5 10.5"/>',
     handshake: '<path d="M2 8.5 6 6l4 1.5"/><path d="M22 8.5 18 6l-5 2-3.5 3a1.6 1.6 0 0 0 2.3 2.2L14 12l4.5 4"/><path d="M2 8.5v6.5l2.5.5 5 4a1.6 1.6 0 0 0 2.3-2.2M10 19.5a1.6 1.6 0 0 0 2.4-2M12.5 17.5a1.6 1.6 0 0 0 2.4-2.1M15 15.5a1.6 1.6 0 0 0 2.4-2.1"/><path d="M22 8.5V15l-3.5 1"/>',
     crown: '<path d="M3 8.5l4.5 3.8L12 5l4.5 7.3L21 8.5 19 19H5z"/><path d="M5 22h14"/>',

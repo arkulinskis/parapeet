@@ -10,13 +10,16 @@ Written by tools/lifetime_rollout.py from APP_MAKER/money/lifetime/plan.json; ed
 """
 APP_NAME = "Parapeet"
 FREE = [
-    "Phrases in 10 moods",
-    "FR/ES/IT",
+    "Every phrase, mood, lesson and game you use today, in French, Spanish and Italian",
+    "The pocket pack: 48 travel phrases with sound, saved on your phone",
+    "30 answer sets in each language and 15 Québec phrases",
+    "Trip countdown, Show it big, postcards, bingo and every health phrase",
 ]
 PAID = [
-    "Offline packs",
-    "Extra phrase sets",
+    "The large Québec pack: 30 more expressions, each with when to use it",
+    "Answer sets for more of the phrasebook",
+    "The full offline pack: the whole phrasebook on your phone, in all three languages",
 ]
-PRICE = 34
+PRICE = 19
 CAPS = {}
 FREE_CAPS = {}

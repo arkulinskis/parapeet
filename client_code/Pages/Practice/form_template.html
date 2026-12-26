@@ -33,15 +33,20 @@
             <anvil-component type="Button" name="next_phrase" prop:text="Next phrase" prop:role='["btn", "btn-primary", "ic-down"]' prop:tooltip="Next phrase (↓)"></anvil-component>
           </div>
 
-          <div class="pr-tools" role="toolbar" aria-label="Phrase tools">
+          <div class="pr-tools pn-tools" role="toolbar" aria-label="Phrase tools">
             <anvil-component type="Button" name="listen_button" prop:text="Listen" prop:role='["tool", "ic-volume"]'></anvil-component>
             <anvil-component type="Button" name="say_button" prop:text="Say it" prop:role='["tool", "tool-say", "ic-mic"]'></anvil-component>
             <anvil-component type="Button" name="known_button" prop:text="Got it" prop:role='["tool", "ic-check"]'></anvil-component>
+            <anvil-component type="Button" name="big_button" prop:text="Show it big" prop:role='["tool", "ic-expand"]'></anvil-component>
+            <anvil-component type="Button" name="answer_button" prop:text="Their answer" prop:role='["tool", "ic-ear"]'></anvil-component>
             <anvil-component type="Button" name="save_button" prop:text="Save" prop:role='["tool", "ic-bookmark"]'></anvil-component>
-            <anvil-component type="Button" name="record_button" prop:text="Record me" prop:role='["tool", "ic-record"]'></anvil-component>
-            <anvil-component type="Button" name="mine_button" prop:text="My voice" prop:role='["tool", "ic-play"]' prop:enabled="false"></anvil-component>
-            <anvil-component type="Button" name="compare_button" prop:text="All moods" prop:role='["tool", "ic-palette"]'></anvil-component>
-            <anvil-component type="Button" name="handsfree_button" prop:text="Hands-free" prop:role='["tool", "ic-headphones"]'></anvil-component>
+          </div>
+          <div class="pn-quiet" role="toolbar" aria-label="More phrase tools">
+            <anvil-component type="Button" name="compare_button" prop:text="All moods" prop:role='["btn", "btn-sm", "btn-ghost", "ic-palette"]'></anvil-component>
+            <anvil-component type="Button" name="handsfree_button" prop:text="Hands-free" prop:role='["btn", "btn-sm", "btn-ghost", "ic-headphones"]'></anvil-component>
+            <anvil-component type="Button" name="record_button" prop:text="Record me" prop:role='["btn", "btn-sm", "btn-ghost", "ic-record"]'></anvil-component>
+            <anvil-component type="Button" name="mine_button" prop:text="My voice" prop:role='["btn", "btn-sm", "btn-ghost", "ic-play"]' prop:enabled="false"></anvil-component>
+            <anvil-component type="Button" name="postcard_button" prop:text="Postcard" prop:role='["btn", "btn-sm", "btn-ghost", "ic-postcard"]'></anvil-component>
           </div>
 
           <div class="pr-hf" anvil:name="hf_bar">
@@ -52,8 +57,9 @@
           </div>
         </div>
 
-        <aside class="pr-aside">
-          <div class="ui-card pr-mood">
+        <aside class="pr-aside pn-aside">
+          <anvil-component type="parapeet.Components.Wall" name="wall"></anvil-component>
+          <div class="pn-moodtext">
             <div class="pr-mood-head">
               <span class="pr-mood-dot" anvil:dom-node="mood_dot"></span>
               <div>
@@ -64,6 +70,7 @@
             </div>
             <anvil-component type="Label" name="mood_blurb" prop:role='["pr-mood-blurb"]'></anvil-component>
             <div class="pr-mood-listen"><i class="ic ic-ear"></i><anvil-component type="Label" name="mood_listen" prop:role='["fine-print"]'></anvil-component></div>
+            <div class="pn-streetline" anvil:name="street_box"><b>On the street</b> <anvil-component type="Label" name="street_text"></anvil-component> <a class="small" href="#sounds">Hear examples</a></div>
             <div class="pr-neutral" anvil:name="neutral_box">
               <span class="small muted">Neutral version</span>
               <anvil-component type="Label" name="neutral_text" prop:role='["pr-neutral-text"]'></anvil-component>
@@ -73,7 +80,8 @@
               <anvil-component type="Label" name="known_badge" prop:text="Marked as got it" prop:role='["badge", "badge-good"]'></anvil-component>
             </div>
           </div>
-          <div class="ui-card pr-today">
+          <anvil-component type="parapeet.Components.MoodCheck" name="mood_check"></anvil-component>
+          <div class="pr-today pn-today">
             <anvil-component type="parapeet.Components.Ring" name="goal_ring"></anvil-component>
             <div>
               <b>Today's seeds</b>
@@ -81,7 +89,7 @@
               <a href="#play" class="small">Play a lesson <i class="ic ic-arrow"></i></a>
             </div>
           </div>
-          <div class="ui-card pr-more" anvil:name="more_box">
+          <div class="pr-more pn-join" anvil:name="more_box">
             <i class="ic ic-lock"></i>
             <div>
               <anvil-component type="Label" name="more_label" prop:role='["strong"]'></anvil-component>
@@ -91,6 +99,8 @@
           </div>
         </aside>
       </div>
+
+      <anvil-component type="parapeet.Components.SpokenMiles" name="miles"></anvil-component>
 
       <div class="pr-dock" role="toolbar" aria-label="Move between phrases and moods">
         <anvil-component type="Button" name="dock_prev" prop:text="Previous phrase" prop:role='["dock", "dock-icon", "ic-up"]'></anvil-component>

@@ -1,0 +1,20 @@
+<anvil-form layout="parapeet.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pn-wrap">
+      <anvil-component type="parapeet.Components.TravelNav" name="nav" prop:page="bingo"></anvil-component>
+      <div class="pn-head">
+        <div>
+          <h1>Listening bingo</h1>
+          <p class="pn-lead">Out there, ears open. Tick a square when somebody really says it.</p>
+        </div>
+        <anvil-component type="RepeatingPanel" name="card_panel" prop:item_template="parapeet.Items.FindChip" prop:role='["pn-chips"]'></anvil-component>
+      </div>
+      <anvil-component type="RepeatingPanel" name="cells_panel" prop:item_template="parapeet.Items.BingoCell" prop:role='["pn-bingo"]'></anvil-component>
+      <div class="pn-bingo-foot">
+        <anvil-component type="Label" name="score" prop:role='["strong"]'></anvil-component>
+        <anvil-component type="Button" name="clear_button" prop:text="Start a new card" prop:role='["btn", "btn-sm", "btn-ghost", "ic-refresh"]'></anvil-component>
+      </div>
+      <p class="fine">Only you see your card. It doesn't ask where you are.</p>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -5,7 +5,7 @@ import anvil.js
 from anvil.js import window
 
 from ._anvil_designer import ShellTemplate
-from ... import auth, game, langs, phrases, router, state
+from ... import auth, game, langs, lifetime, phrases, pocket, router, state, trip
 
 THEMES = ["auto", "light", "dark"]
 NO_STATS = ("landing", "auth", "admin")
@@ -28,14 +28,14 @@ class Shell(ShellTemplate):
 
     def refresh(self, page):
         me = state.me()
-        self.classes.update({"signed-in": bool(me), "signed-out": not me, "no-chrome": page in ("lesson", "call"),
+        self.classes.update({"signed-in": bool(me), "signed-out": not me, "no-chrome": page in ("lesson", "call", "big"),
                              "no-tabbar": page == "auth" or (page == "landing" and not me),
                              "page-practice": page == "practice"})
         self.member_actions.visible = bool(me)
         self.guest_actions.visible = not me and page != "auth"
         self.menu.visible = False
         state.set_attr(self.brand, "href", "#play" if me else "#landing")
-        links = [{"page": p, "label": label, "icon": icon, "on": p == page} for p, label, icon in router.NAV]
+        links = [{"page": p, "label": label, "icon": icon, "on": p == page or (p == "trip" and page in router.TRAVEL)} for p, label, icon in router.NAV]
         self.nav_panel.items = links
         self.tab_panel.items = links
         self.tab_profile.classes["on"] = page in ("profile", "auth")
@@ -45,6 +45,8 @@ class Shell(ShellTemplate):
             self.menu_name.text = me.get("name") or ""
             self.menu_email.text = me.get("email") or ""
             self.admin_link.visible = bool(me.get("is_admin"))
+            self.lifetime_link.visible = not state.offline() and lifetime.gate_on() and not lifetime.unlocked()
+        self.offline_bar.visible = state.offline()
         self.stats_chip.visible = page not in NO_STATS
         if page not in NO_STATS:
             self.refresh_stats()
@@ -77,7 +79,7 @@ class Shell(ShellTemplate):
         page = router.current()
         if page == "lesson":
             router.go("play")
-        elif page in ("practice", "saved"):
+        elif page in ("practice", "saved", "replies"):
             router.go(page)
         else:
             router.show()
@@ -126,6 +128,13 @@ class Shell(ShellTemplate):
         t = state.theme()
         for name, el in zip(THEMES, [self.theme_auto, self.theme_light, self.theme_dark]):
             el.classes["on"] = name == t
+
+    def lifetime_click(self, event):
+        self.menu.visible = False
+        lifetime.offer()
+
+    def retry_click(self, event):
+        window.location.reload()
 
     def feedback_click(self, event):
         self.menu.visible = False

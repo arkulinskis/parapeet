@@ -20,7 +20,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 _tmp = pathlib.Path(tempfile.mkdtemp())
 shutil.copytree(PROJECT / "server_code", _tmp / "app")
-for shared in ("langs.py", "tones.py", "gamerules.py", "finder.py"):
+for shared in ("langs.py", "tones.py", "gamerules.py", "finder.py", "plan.py", "pocket_data.py", "quebec.py"):
     shutil.copyfile(PROJECT / "client_code" / shared, _tmp / "app" / shared)
 (_tmp / "app" / "__init__.py").write_text("")
 os.environ["ANVIL_APP_YAML"] = str(PROJECT / "anvil.yaml")  # the mock's tables follow the app's own schema
@@ -391,11 +391,64 @@ assert "email" in r["tables"]["users"] and "seeds" in r["tables"]["progress"] an
 
 # ---------------------------------------------------------------------------------- every callable is covered by a permission check
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
+# ---------------------------------------------------------------------------------- travel notes, reply sets, Québec, offline
+as_user(None)
+assert denied("sync_travel", {}) and denied("save_travel", {}) and denied("offline_library", "fr") and denied("offline_voices", "fr", ["1-Basic"])
+kim = person("kim@example.com", "Kim")
+zoe = person("zoe@example.com", "Zoe")
+as_user(kim)
+r = ok(call("sync_travel", {"known": {"fr": ["station", "nonsense", "station"]}, "bingo": {"fr": ["3", "99", "x"]},
+                            "trip": {"date": "2027-03-04", "start": "2027-02-20", "lang": "it", "places": ["cafe", "moon"]}, "at": 5}))["travel"]
+assert r["known"]["fr"] == ["station"] and r["bingo"]["fr"] == ["3"] and r["trip"]["places"] == ["cafe"], r
+r = ok(call("sync_travel", {"known": {"fr": ["wifi"]}, "trip": None, "at": 1}))["travel"]
+assert r["known"]["fr"] == ["station", "wifi"] and r["trip"]["lang"] == "it", "nothing known is lost; the newest trip wins"
+ok(call("save_travel", {"known": {"fr": ["wifi"]}, "at": 9}))
+assert ok(call("sync_travel", {}))["travel"]["known"]["fr"] == ["wifi"], "a phrase can be unticked"
+ok(call("save_travel", "rubbish"))
+assert len(T.travel_notes.search()) == 1
+as_user(zoe)
+assert ok(call("sync_travel", {}))["travel"]["known"].get("fr") in ([], None), "nobody sees somebody else's"
+HEAD = "Kind,Key,Lang,LineID,Mood,Access,Text,Word,English,Note,Standard,Register,Source\n"
+def csv_file(body):
+    return anvil.BlobMedia("text/csv", (HEAD + body).encode("utf-8"), name="x.csv")
+SET = "".join('reply,,fr,1,Lover,%s,"%s",%s,%s,,,,\n' % ("paid", a, w, e) for a, w, e in
+              [("Ça va, mon amour.", "va", "fine"), ("Un peu fatiguée.", "fatiguée", "tired"), ("Mieux avec toi.", "mieux", "better")])
+assert denied("admin_upload_phrases", csv_file(SET)), "only admins upload"
+as_user(admin)
+before = len(T.frenchsentences.search())
+r = ok(call("admin_upload_phrases", csv_file(SET.replace("Lover", "Sad") + "quebec,tuque,fr,,Basic,paid,Mets ta tuque.,,Put your hat on.,A note,Mets ton bonnet.,anyone,https://example.org\n"
+       "quebec,poche,fr,,Basic,free,Une poche.,,A bag.,A note,Un sac.,anyone,http://no\n")))
+assert r["added"] == 3 and r["extras"] and len(T.frenchsentences.search()) == before, r
+bad(call("admin_upload_phrases", csv_file("reply,,fr,1,Boss,paid,Oui merci.,non,Yes,,,,\n")), "the word must be in the answer")
+bad(call("admin_upload_phrases", csv_file("reply,,fr,1,Boss,paid,Oui merci.,oui,Yes,,,,\n")), "a set needs three answers")
+bad(call("admin_upload_phrases", csv_file("quebec,allo,fr,,Basic,paid,A,,B,,C,anyone,\n")), "a key of the free set is taken")
+assert call("admin_content")["extras"] == {"ready": True, "reply": 1, "quebec": 2, "paid": 2}
+as_user(zoe)
+r = call("get_extras", "fr")
+assert "1-Sad" in r["replies"] and r["locked"] == {"replies": 0, "quebec": 0}, "no Stripe key yet: everything is open"
+r = ok(call("offline_library", "fr"))
+assert len(r["phrases"]) == 13 and r["voices"] == ["1-Boss"], r["voices"]
+assert list(call("offline_voices", "fr", ["1-Boss", "300-Basic", "x"])) == ["p:1-Boss"]
+anvil.secrets.SECRETS["stripe_secret_key"] = "sk_test_x"
+late = person("late@example.com", "Late")
+as_user(late)
+r = call("get_extras", "fr")
+assert r["replies"] == {} and [q["id"] for q in r["quebec"]] == ["poche"] and r["locked"] == {"replies": 1, "quebec": 1}, r
+assert call("offline_library", "fr")["ok"] is False and call("offline_voices", "fr", ["1-Boss"]) == {}
+as_user(None)
+assert call("get_extras", "fr")["locked"]["quebec"] == 1
+assert len(call("get_phrases")["phrases"]) == 10, "the free library is the same with the price on"
+del anvil.secrets.SECRETS["stripe_secret_key"]
+as_user(kim)
+ok(call("delete_account"))
+assert len([1 for x in T.travel_notes.search() if x["user"] is not None and x["user"]["email"] == "kim@example.com"]) == 0 and len(T.travel_notes.search()) == 1
+
 PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept", "get_phrases", "voice_url",
           "count_locked_matches", "duel_cards",  # Phrase finder + Mood Duel: counts / basic+free cards only, rate-limited
           # the original app's functions: they check the user inside and answer "Sign in first" / False / None
           "save_note", "delete_note", "update_note", "get_notes", "update_local_storage", "get_music", "get_video",
-          "get_voice", "send_interest", "is_alive_check", "set_points", "get_points", "lifetime_status", "lifetime_confirm",}
+          "get_voice", "send_interest", "is_alive_check", "set_points", "get_points", "lifetime_status", "lifetime_confirm",
+          "get_extras"}  # free rows only; paid ones as a count
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue

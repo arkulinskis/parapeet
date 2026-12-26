@@ -1,0 +1,31 @@
+---
+custom_component: true
+toolbox_item:
+  title: Who is listening?
+  group: Parapeet
+help_text: |
+  The wrong mood warning. Call show(phrase, mood, text, lang): pick a listener, see whether the line suits them and what to
+  say instead (rules: client_code/moodcheck.py).
+events:
+  - name: go
+    description: Show the suggested mood
+    parameters:
+      - name: mood
+---
+<div class="ix pn-check">
+  <h3>Who's listening?</h3>
+  <anvil-component type="RepeatingPanel" name="who_panel" prop:item_template="parapeet.Items.FindChip" prop:role='["pn-who"]'></anvil-component>
+  <div class="pn-verdict" anvil:name="verdict" aria-live="polite">
+    <i class="ic" anvil:name="icon"></i>
+    <div>
+      <anvil-component type="Label" name="title" prop:role='["strong"]'></anvil-component>
+      <anvil-component type="Label" name="why" prop:role='["pn-why"]'></anvil-component>
+      <div class="pn-instead" anvil:name="instead_box">
+        <anvil-component type="Label" name="instead_head" prop:role='["fine-print"]'></anvil-component>
+        <anvil-component type="Label" name="instead_text" prop:role='["pn-instead-text"]'></anvil-component>
+        <anvil-component type="Label" name="instead_en" prop:role='["fine-print"]'></anvil-component>
+        <anvil-component type="Button" name="go_button" prop:text="Show this one" prop:role='["btn", "btn-sm"]'></anvil-component>
+      </div>
+    </div>
+  </div>
+</div>

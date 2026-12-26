@@ -9,7 +9,7 @@
   'use strict';
   var PP = window.PP = window.PP || {};
   var TONES = [];   // [{key, label, icon, colour, ink}] from client_code/tones.py (PP.setTones)
-  PP.setTones = function (list) { TONES = (list || []).map(function (t) { return Object.assign({}, t); }); };
+  PP.setTones = function (list) { TONES = PP.TONES = (list || []).map(function (t) { return Object.assign({}, t); }); };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {

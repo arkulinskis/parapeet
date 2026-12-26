@@ -32,6 +32,7 @@ layout_metadata:
               <anvil-component type="Label" name="menu_email" prop:role='["menu-email"]'></anvil-component>
             </div>
             <a href="#progress"><i class="ic ic-chart"></i>Your progress</a>
+            <button type="button" anvil:name="lifetime_link" anvil:on-dom:click="self.lifetime_click"><i class="ic ic-sparkle"></i>Lifetime access</button>
             <a href="#profile"><i class="ic ic-user"></i>Your profile</a>
             <a href="#admin" anvil:name="admin_link"><i class="ic ic-shield"></i>Admin</a>
             <div class="ui-menu-block"><span class="small muted">Appearance</span>
@@ -50,6 +51,8 @@ layout_metadata:
     </div>
   </header>
 
+  <div class="pn-offline" anvil:name="offline_bar"><i class="ic ic-download"></i><span>No connection. Your pocket pack, trip, bingo and big phrases still work.</span><button type="button" anvil:on-dom:click="self.retry_click">Try again</button></div>
+
   <main class="ui-main">
     <anvil-slot name="content"></anvil-slot>
   </main>
@@ -65,6 +68,8 @@ layout_metadata:
         <a href="/about">About</a>
         <a href="#play">Play</a>
         <a href="#practice">Phrasebook</a>
+        <a href="#trip">Travel</a>
+        <a href="#quebec">Québec phrases</a>
         <a href="https://prepsto.com/#f/akzr8cp" target="_blank" rel="noopener" data-prepsto-open>Submit feedback</a>
         <button type="button" data-lk-open="overview">Privacy &amp; Terms</button>
       </div>

@@ -5,7 +5,7 @@ from anvil.tables import app_tables
 import anvil.tables as tables
 
 from . import common as C
-from . import DemoData, Feedback, Notes, Progress
+from . import DemoData, Extras, Feedback, Notes, Progress
 
 
 @anvil.server.callable(require_user=True)
@@ -70,7 +70,7 @@ def admin_content():
                 for r in rows[:40]]
     return {"by_access": c["by_access"], "by_unit": c["by_unit"], "voices_fr": c["voices_fr"],
             "voices_en": c["voices_en"], "languages": c["languages"], "interest": interest,
-            "interest_total": len(rows)}
+            "interest_total": len(rows), "extras": Extras.counts()}
 
 
 @anvil.server.callable(require_user=True)

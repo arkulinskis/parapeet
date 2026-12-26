@@ -21,13 +21,22 @@ PAGES = {
     "find": (None, "Find a phrase"),
     "duel": (None, "Mood Duel"),
     "call": (None, "Practice call"),
+    "trip": (None, "Your trip"),
+    "pocket": (None, "Pocket pack"),
+    "replies": (None, "What they answer back"),
+    "sounds": (None, "Slow, normal, street"),
+    "quebec": (None, "Québec phrases"),
+    "bingo": (None, "Listening bingo"),
+    "big": (None, "Show it big"),
+    "card": (None, "A phrase postcard"),
     "saved": ("user", "Saved phrases"),
     "auth": ("guest", "Sign in"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
-NAV = [("play", "Play", "trail"), ("practice", "Phrases", "cards"), ("saved", "Saved", "bookmark"),
-       ("progress", "Progress", "chart")]
+NAV = [("play", "Play", "trail"), ("practice", "Phrases", "cards"), ("trip", "Travel", "bag"), ("saved", "Saved", "bookmark")]
+TRAVEL = ("trip", "pocket", "replies", "sounds", "quebec", "bingo")  # one group in the menu
+OFFLINE = TRAVEL + ("big",)  # these work with no network; anything else opens the pocket pack until it is back
 APP_NAME = "Parapeet"
 _r: dict = {"after": "", "listening": False, "page": ""}
 
@@ -61,6 +70,30 @@ def _form(name):
     if name == "call":
         from .Pages.Call import Call
         return Call
+    if name == "trip":
+        from .Pages.Trip import Trip
+        return Trip
+    if name == "pocket":
+        from .Pages.Pocket import Pocket
+        return Pocket
+    if name == "replies":
+        from .Pages.Replies import Replies
+        return Replies
+    if name == "sounds":
+        from .Pages.Sounds import Sounds
+        return Sounds
+    if name == "quebec":
+        from .Pages.Quebec import Quebec
+        return Quebec
+    if name == "bingo":
+        from .Pages.Bingo import Bingo
+        return Bingo
+    if name == "big":
+        from .Pages.Big import Big
+        return Big
+    if name == "card":
+        from .Pages.Card import Card
+        return Card
     if name == "auth":
         from .Pages.Auth import Auth
         return Auth
@@ -73,7 +106,10 @@ def _form(name):
 
 def parse(hash_text):
     h = (hash_text or "").lstrip("#").lstrip("!").lstrip("/").split("?")[0]
-    parts = [window.decodeURIComponent(p) for p in h.split("/") if p]
+    try:
+        parts = [window.decodeURIComponent(p) for p in h.split("/") if p]
+    except Exception:  # a link cut in the middle of a letter (%C3): the page itself still opens
+        parts = [p.split("%")[0] for p in h.split("/") if p]
     return (parts[0] if parts else ""), parts[1:]
 
 
@@ -95,6 +131,10 @@ def show():
     name, args = parse(window.location.hash)
     if name not in PAGES:
         name, args = home_page(), []
+    if state.offline() and name not in OFFLINE:
+        if name != "landing" and _r["page"]:
+            state.toast("No connection. Your pocket pack works without one.", "error")
+        name, args = "pocket", []
     who = PAGES[name][0]
     if who == "guest" and state.me():
         name, args = "play", []

@@ -1,0 +1,32 @@
+<anvil-form layout="parapeet.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap pn-wrap">
+      <anvil-component type="parapeet.Components.TravelNav" name="nav" prop:page="pocket"></anvil-component>
+      <section class="pn-packhead">
+        <div>
+          <h1 anvil:dom-node="title">Your French pocket pack</h1>
+          <p class="pn-lead">48 phrases for a trip, with sound, their likely answers and real street speech. Saved on this device, they work in flight mode.</p>
+        </div>
+        <div class="pn-pack">
+          <anvil-component type="Label" name="pack_state" prop:role='["strong"]'></anvil-component>
+          <anvil-component type="Label" name="pack_info" prop:role='["fine-print"]'></anvil-component>
+          <div class="ui-row">
+            <anvil-component type="Button" name="save_button" prop:text="Save it on this device" prop:role='["btn", "btn-lg", "btn-primary", "ic-download"]'></anvil-component>
+            <anvil-component type="Button" name="delete_button" prop:text="Delete it" prop:role='["btn", "ic-trash"]'></anvil-component>
+          </div>
+          <anvil-component type="Button" name="full_button" prop:text="Save the whole phrasebook too" prop:role='["btn", "btn-sm", "btn-ghost", "ic-book"]'></anvil-component>
+          <anvil-component type="Label" name="other_packs" prop:role='["fine-print"]'></anvil-component>
+        </div>
+      </section>
+      <div class="pn-filter">
+        <anvil-component type="RepeatingPanel" name="place_panel" prop:item_template="parapeet.Items.FindChip" prop:role='["pn-chips"]'></anvil-component>
+        <div class="ui-seg" role="group" aria-label="Who you talk to">
+          <anvil-component type="Button" name="to_stranger" prop:text="To a stranger" prop:role='["seg", "on"]'></anvil-component>
+          <anvil-component type="Button" name="to_friend" prop:text="To a friend" prop:role='["seg"]'></anvil-component>
+        </div>
+      </div>
+      <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="parapeet.Items.TravelRow" prop:role='["pn-rows"]'></anvil-component>
+      <p class="fine pn-foot">The voices are computer voices made for Parapeet. No native speaker has checked them yet.</p>
+    </div>
+  </anvil-block>
+</anvil-form>

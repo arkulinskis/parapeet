@@ -19,7 +19,7 @@ from anvil.js import window
 
 from . import langs
 
-_state = {"me": None}
+_state: dict = {"me": None, "offline": False}
 
 
 def me():
@@ -28,6 +28,15 @@ def me():
 
 def set_me(value):
     _state["me"] = value or None
+
+
+def offline():
+    """True while there is no connection: the app was opened without one, or the browser has lost it since."""
+    return bool(_state["offline"] or window.navigator.onLine is False)
+
+
+def set_offline(on):
+    _state["offline"] = bool(on)
 
 
 def is_admin():

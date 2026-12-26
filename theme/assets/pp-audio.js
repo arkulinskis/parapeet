@@ -38,6 +38,7 @@
     if (!lang || lang === 'fr') return (PP.LANG && PP.LANG.tts) || 'fr-FR';
     return lang;
   }
+  PP.hasExactVoice = function (tag) { return voices().some(function (v) { return (v.lang || '').toLowerCase().replace('_', '-') === tag.toLowerCase(); }); };
   PP.hasVoice = function (lang) { return !!pickVoice(ttsTag(lang)); };
 
   PP.stop = function () {

@@ -47,7 +47,7 @@ def clips(lang):
         for n, (text, word, en) in enumerate(byl[lang]):
             out.append((group, "r:%s:%d" % (key, n), text, None, 2, 1.0))
     for s in street.SOUNDS[lang]:
-        out.append(("sounds", "s:%s:slow" % s["id"], s["full"], None, 1, 0.62))
+        out.append(("sounds", "s:%s:slow" % s["id"], s["full"], None, 1, 1.0001))  # the normal reading, stretched below
         out.append(("sounds", "s:%s:normal" % s["id"], s["full"], None, 1, 1.0))
         out.append(("sounds", "s:%s:street" % s["id"], s["street"], s["say"], 1, 1.12))
     return out
@@ -89,7 +89,7 @@ def main():
                 x = x / max(1e-6, float(np.abs(x).max())) * 0.89
                 sf.write(str(wav), np.concatenate([x, np.zeros(1200)]), 24000)
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-ac", "1", "-ar", "24000",
-                                "-b:a", "32k", str(mp3)], check=True)
+                                "-b:a", "32k"] + (["-af", "atempo=0.64"] if speed == 1.0001 else []) + [str(mp3)], check=True)
             if heard is not None:
                 segs, _ = heard.transcribe(str(mp3), language=lang, beam_size=5)
                 got = " ".join(s.text for s in segs)

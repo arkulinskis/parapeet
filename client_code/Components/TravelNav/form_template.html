@@ -1,0 +1,21 @@
+---
+custom_component: true
+properties:
+  - name: page
+    type: string
+    default_value: ""
+    description: The page that is open (trip, pocket, replies, sounds, quebec or bingo)
+toolbox_item:
+  title: Travel menu
+  group: Parapeet
+help_text: |
+  The row of links that joins the six travel pages.
+---
+<nav class="ix pn-nav" aria-label="Travel">
+  <a href="#trip" anvil:name="l_trip"><i class="ic ic-calendar"></i>Your trip</a>
+  <a href="#pocket" anvil:name="l_pocket"><i class="ic ic-download"></i>Pocket pack</a>
+  <a href="#replies" anvil:name="l_replies"><i class="ic ic-ear"></i>What they answer</a>
+  <a href="#sounds" anvil:name="l_sounds"><i class="ic ic-volume"></i>Slow, normal, street</a>
+  <a href="#quebec" anvil:name="l_quebec"><i class="ic ic-leaf"></i>Québec</a>
+  <a href="#bingo" anvil:name="l_bingo"><i class="ic ic-grid"></i>Bingo</a>
+</nav>

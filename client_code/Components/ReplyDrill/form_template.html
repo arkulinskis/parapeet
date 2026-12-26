@@ -1,0 +1,44 @@
+---
+custom_component: true
+toolbox_item:
+  title: What they answer back
+  group: Parapeet
+events:
+  - name: finished
+    description: All answers of the set were heard
+help_text: |
+  Call load(key, item, answers). Your line, then each likely answer: listen, catch the word that matters (tap or type).
+---
+<div class="ix pn-drill">
+  <div class="pn-you">
+    <span class="fine">You say</span>
+    <anvil-component type="Label" name="you_text" prop:role='["pn-say"]'></anvil-component>
+    <anvil-component type="Label" name="you_en" prop:role='["fine-print"]'></anvil-component>
+    <anvil-component type="Button" name="you_button" prop:text="Hear it" prop:role='["btn", "btn-sm", "ic-volume"]'></anvil-component>
+  </div>
+  <div class="pn-them" anvil:name="play_part">
+    <anvil-component type="Label" name="step" prop:role='["fine-print"]'></anvil-component>
+    <div class="ui-row">
+      <anvil-component type="Button" name="play_button" prop:text="Hear their answer" prop:role='["btn", "btn-lg", "btn-primary", "ic-ear"]'></anvil-component>
+      <anvil-component type="Button" name="slow_button" prop:text="Slower" prop:role='["btn", "ic-clock"]'></anvil-component>
+      <anvil-component type="Button" name="show_button" prop:text="Show the words" prop:role='["btn", "btn-ghost"]'></anvil-component>
+    </div>
+    <anvil-component type="Label" name="answer_text" prop:role='["pn-say", "pn-answer"]'></anvil-component>
+    <anvil-component type="Label" name="answer_en" prop:role='["fine-print"]'></anvil-component>
+    <div anvil:name="ask_part">
+      <p class="pn-q">Which word did you catch?</p>
+      <anvil-component type="RepeatingPanel" name="choices" prop:item_template="parapeet.Items.FindChip" prop:role='["pn-choices"]'></anvil-component>
+      <div class="ui-row pn-type">
+        <anvil-component type="TextBox" name="typed" prop:placeholder="Or type any word you heard" prop:role='["pn-typed"]'></anvil-component>
+        <anvil-component type="Button" name="check_button" prop:text="Check" prop:role='["btn"]'></anvil-component>
+      </div>
+    </div>
+    <anvil-component type="Label" name="verdict" prop:role='["pn-drill-verdict"]'></anvil-component>
+    <anvil-component type="Button" name="next_button" prop:text="Next answer" prop:role='["btn", "btn-primary", "ic-right"]'></anvil-component>
+    <anvil-component type="Label" name="voice_note" prop:role='["fine-print"]'></anvil-component>
+  </div>
+  <div class="pn-them" anvil:name="end_part">
+    <anvil-component type="Label" name="end_text" prop:role='["pn-say"]'></anvil-component>
+    <anvil-component type="Button" name="again_button" prop:text="Again" prop:role='["btn", "ic-refresh"]'></anvil-component>
+  </div>
+</div>

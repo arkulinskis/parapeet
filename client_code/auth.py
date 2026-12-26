@@ -7,7 +7,7 @@ state and the Privacy & Terms kit is told.
 import anvil.server
 import anvil.users
 
-from . import game, legal, phrases, state
+from . import game, legal, lifetime, phrases, pocket, state, trip
 
 AUTH_ERRORS = [
     (anvil.users.UserExists, "An account with that email already exists. Try signing in."),
@@ -36,6 +36,9 @@ def _signed_in(name=""):
     state.set_me(anvil.server.call("get_me"))
     legal.refresh_soon()  # records the sign-up tick box, or reminds people to review new terms
     phrases.reset()  # members see more phrases
+    pocket.reset()
+    lifetime.reset()
+    trip.reset()  # this browser's trip and ticks join the account at the next look
     game.merge_guest()  # what they learned as a guest in this browser joins the account
     return {"ok": True}
 
@@ -94,3 +97,6 @@ def sign_out():
     state.set_me(None)
     phrases.reset()
     game.reset()
+    pocket.reset()
+    lifetime.reset()
+    trip.reset(forget=True)  # the account keeps its own copy; the next person here starts clean

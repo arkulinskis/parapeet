@@ -1,0 +1,17 @@
+<anvil-form layout="parapeet.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="pn-big" anvil:name="screen">
+      <div class="pn-big-in">
+        <div class="pn-big-top"><anvil-component type="Label" name="reg" prop:role='["pn-big-reg"]'></anvil-component></div>
+        <div class="pn-big-box"><p class="pn-big-text" anvil:dom-node="text"></p></div>
+        <div class="pn-big-tools">
+          <anvil-component type="Button" name="back_button" prop:text="Close" prop:role='["btn", "ic-x"]'></anvil-component>
+          <anvil-component type="Button" name="turn_button" prop:text="Turn" prop:role='["btn", "ic-rotate"]'></anvil-component>
+          <anvil-component type="Button" name="flip_button" prop:text="Face them" prop:role='["btn", "ic-swap"]'></anvil-component>
+          <anvil-component type="Button" name="listen_button" prop:text="Say it" prop:role='["btn", "ic-volume"]'></anvil-component>
+          <anvil-component type="Button" name="to_button" prop:text="To a friend" prop:role='["btn", "ic-users"]'></anvil-component>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

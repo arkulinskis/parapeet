@@ -1,0 +1,21 @@
+---
+custom_component: true
+toolbox_item:
+  title: Next step (Spoken Miles)
+  group: Parapeet
+help_text: |
+  Shown once per language after 50 phrases; hides itself for good when closed or followed.
+---
+<div class="ix">
+<div class="pn-miles" anvil:name="box">
+  <i class="ic ic-headphones"></i>
+  <div>
+    <anvil-component type="Label" name="head" prop:role='["strong"]'></anvil-component>
+    <anvil-component type="Label" name="body" prop:role='["fine-print"]'></anvil-component>
+  </div>
+  <div class="ui-row">
+    <a class="ui-btn primary sm" anvil:name="go" href="https://spokenmiles.com/" target="_blank" rel="noopener" anvil:on-dom:click="self.go_click">Try lesson 1</a>
+    <button type="button" class="ui-btn ghost sm" anvil:on-dom:click="self.close_click">No thanks</button>
+  </div>
+</div>
+</div>
