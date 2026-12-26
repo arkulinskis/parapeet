@@ -17,6 +17,9 @@ class Wall(WallTemplate):
         self.moods_panel.add_event_handler("x-chip", self._chip)
 
     def _chips(self, mood):
+        if self.moods_panel.items:
+            self.moods_panel.raise_event_on_children("x-mark", value=mood)
+            return
         self.moods_panel.items = [{"text": tones.label(k), "value": k, "kind": "mood", "icon": tones.TONES[k]["icon"],
                                    "colour": tones.TONES[k]["colour"], "on": k == mood} for k in tones.KEYS]
 

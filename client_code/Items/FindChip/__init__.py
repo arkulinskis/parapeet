@@ -19,8 +19,14 @@ class FindChip(FindChipTemplate):
         if i.get("colour"):
             anvil.js.get_dom_node(self).style.setProperty("--tone", i["colour"])
         self.btn.classes["is-mood"] = is_mood
-        self.btn.classes["on"] = bool(i.get("on"))
-        anvil.js.get_dom_node(self.btn).setAttribute("aria-pressed", "true" if i.get("on") else "false")
+        self._mark(i.get("on"))
+        self.add_event_handler("x-mark", lambda value=None, **event_args: self._mark(self.item["value"] == value))
+
+    def _mark(self, on):
+        """Pressed or not. A panel raises x-mark with the chosen value instead of drawing the row again, so the keyboard
+        focus stays where it is."""
+        self.btn.classes["on"] = bool(on)
+        anvil.js.get_dom_node(self.btn).setAttribute("aria-pressed", "true" if on else "false")
 
     def btn_click(self, event):
         self.parent.raise_event("x-chip", value=self.item["value"], kind=self.item.get("kind") or "word")

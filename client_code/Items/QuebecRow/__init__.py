@@ -2,7 +2,7 @@ from anvil import *
 import anvil.js
 
 from ._anvil_designer import QuebecRowTemplate
-from ... import pocket, quebec, router, state, tones
+from ... import pocket, pp, quebec, router, state, tones
 
 
 class QuebecRow(QuebecRowTemplate):
@@ -16,7 +16,7 @@ class QuebecRow(QuebecRowTemplate):
         self.icon.classes.add("ic-" + t["icon"])
         anvil.js.get_dom_node(self).style.setProperty("--tone", t["colour"])
         self.mood_label.text = "%s mood" % t["label"]
-        self.text_label.text, self.en_label.text = i["text"], i["en"]
+        self.text_label.text, self.en_label.text = pp.nb(i["text"]), i["en"]
         anvil.js.get_dom_node(self.text_label).setAttribute("lang", "fr-CA")
         self.reg_label.text = quebec.REG[i["reg"]]
         self.reg_label.role = ["pn-reg", "is-" + i["reg"]]

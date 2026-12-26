@@ -20,7 +20,7 @@ class Quebec(QuebecTemplate):
                                 "This device has no Canadian French voice, so there is no Listen button: a voice from France would teach you the wrong accent.")
         n = pocket.extras("fr")["locked"]["quebec"]
         self.more.visible = bool(n and lifetime.gate_on())
-        self.more_text.text = "%s more in the one-time unlock, each with when to use it." % state.plural(n, "expression")
+        self.more_text.text = "%d more expression%s in the one-time unlock, each with when to use it." % (n, "" if n == 1 else "s")
         self._draw()
 
     def _draw(self):

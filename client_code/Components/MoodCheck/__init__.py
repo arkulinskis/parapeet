@@ -29,7 +29,9 @@ class MoodCheck(MoodCheckTemplate):
 
     def _draw(self):
         n, who = self._now, self._listener()
-        self.who_panel.items = [{"text": label, "value": k, "kind": "who", "icon": ic, "on": k == who} for k, label, ic in moodcheck.LISTENERS]
+        if not self.who_panel.items:
+            self.who_panel.items = [{"text": label, "value": k, "kind": "who", "icon": ic} for k, label, ic in moodcheck.LISTENERS]
+        self.who_panel.raise_event_on_children("x-mark", value=who)
         if not n:
             return
         r = moodcheck.check(n["text"], n["lang"], n["mood"], who)

@@ -17,8 +17,8 @@ FREE = [
 ]
 PAID = [
     "The large Québec pack: 30 more expressions, each with when to use it",
-    "Answer sets for more of the phrasebook",
-    "The full offline pack: the whole phrasebook on your phone, in all three languages",
+    "12 more answer sets in each language, for phrasebook lines",
+    "The full offline pack: every phrase your account opens, with its recorded voices, on your phone",
 ]
 PRICE = 19
 CAPS = {}

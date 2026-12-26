@@ -15,7 +15,7 @@ LIST = "https://vitrinelinguistique.oqlf.gouv.qc.ca/ressources-linguistiques/chr
 REG = {"anyone": "Fine with anyone", "relaxed": "Relaxed: friends and people you know", "hear": "You'll hear it. Say the other one at work"}
 
 FREE = [
-    {"id": "allo", "mood": "Impressed", "text": "Allô ! Comment ça va ?", "std": "Salut ! Comment ça va ?", "en": "Hi! How are you?", "reg": "relaxed",
+    {"id": "allo", "mood": "Basic", "text": "Allô ! Comment ça va ?", "std": "Salut ! Comment ça va ?", "en": "Hi! How are you?", "reg": "relaxed",
      "note": "In Québec allô isn't only for the phone: it greets friends face to face. To a client or your boss, bonjour.", "src": USITO + "allô"},
     {"id": "correct", "mood": "Basic", "text": "C'est correct, merci.", "std": "C'est bon, merci.", "en": "It's fine, thanks.", "reg": "relaxed",
      "note": "Someone offers a bag, a refill, an apology: c'est correct says it's all right. It isn't about being correct.", "src": USITO + "correct"},

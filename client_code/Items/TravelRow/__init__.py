@@ -2,7 +2,7 @@ from anvil import *
 import anvil.js
 
 from ._anvil_designer import TravelRowTemplate
-from ... import langs, pocket, router, state
+from ... import langs, pocket, pp, router, state
 
 
 class TravelRow(TravelRowTemplate):
@@ -12,7 +12,7 @@ class TravelRow(TravelRowTemplate):
     def __init__(self, **properties):
         super().__init__(**properties)
         it = self.item["it"]
-        self.text_label.text, self.en_label.text = it["text"], it["en"]
+        self.text_label.text, self.en_label.text = pp.nb(it["text"]), it["en"]
         anvil.js.get_dom_node(self.text_label).setAttribute("lang", it["lang"])
         self.reg_label.text = langs.register_text(it["reg"], it["lang"])
         self.reg_label.visible = bool(it["reg"])

@@ -31,7 +31,7 @@ class Replies(RepliesTemplate):
         self.sets_panel.items = [dict(self._row(k), best=best.get("%s:%s" % (self.lang, k))) for k in self.sets]
         n = pocket.extras(self.lang)["locked"]["replies"]
         self.more.visible = bool(n and lifetime.gate_on())
-        self.more_text.text = "%s more in the one-time unlock." % state.plural(n, "answer set")
+        self.more_text.text = "%d more answer set%s in the one-time unlock." % (n, "" if n == 1 else "s")
 
     def _item(self, key):
         try:

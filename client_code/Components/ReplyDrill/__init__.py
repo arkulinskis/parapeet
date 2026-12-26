@@ -23,7 +23,7 @@ class ReplyDrill(ReplyDrillTemplate):
     def load(self, key, item, answers):
         self.key, self.item_, self.answers = key, item, list(answers)
         self.lang = item["lang"]
-        self.you_text.text, self.you_en.text = item["text"], item["en"]
+        self.you_text.text, self.you_en.text = pp.nb(item["text"]), item["en"]
         anvil.js.get_dom_node(self.you_text).setAttribute("lang", self.lang)
         anvil.js.get_dom_node(self.answer_text).setAttribute("lang", self.lang)
         self.voice_note.text = ""
@@ -42,7 +42,7 @@ class ReplyDrill(ReplyDrillTemplate):
         self.verdict.text, self.typed.text = "", ""
         self.verdict.role = ["pn-drill-verdict"]
         self.ask_part.visible = self.show_button.visible = True
-        self.answer_text.text, self.answer_en.text = text, en
+        self.answer_text.text, self.answer_en.text = pp.nb(text), en
         wrong, plain = [], " %s " % pp.plain(text)
         pool = [a[1] for k in D.REPLIES for a in D.REPLIES[k][self.lang]]
         random.shuffle(pool)

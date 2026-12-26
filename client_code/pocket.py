@@ -183,6 +183,7 @@ def packs():
 def save_pack(lang, full=False, tell=None):
     """Free: the 48 travel phrases, their answers and the slow / normal / street clips, with sound. full=True (one-time
     unlock, checked on the server) adds the whole library with its recorded voices. {"ok", "error", ...}"""
+    import random, re, datetime, time  # noqa: Anvil fetches these the first time they're needed: do it now, not on the plane
     groups = [k for k, _, _ in D.PLACES] + ["office", "sounds"]
     more = extras(lang)
     data = {"replies": more["replies"], "quebec": more["quebec"] if lang == "fr" else []}

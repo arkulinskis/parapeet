@@ -84,6 +84,13 @@ def best_similarity(target, alternatives):
     return float(PP.bestSimilarity(target or "", list(alternatives or [])))
 
 
+def nb(text):
+    """For showing only: keeps the French ? ! : ; on the same line as the word before it."""
+    for mark in "?!:;":
+        text = (text or "").replace(" " + mark, "\u00a0" + mark)
+    return text or ""
+
+
 def plain(text):
     return PP.plain(text or "")
 

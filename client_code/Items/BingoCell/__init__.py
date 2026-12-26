@@ -2,6 +2,7 @@ from anvil import *
 import anvil.js
 
 from ._anvil_designer import BingoCellTemplate
+from ... import pp
 
 
 class BingoCell(BingoCellTemplate):
@@ -10,7 +11,7 @@ class BingoCell(BingoCellTemplate):
     def __init__(self, **properties):
         super().__init__(**properties)
         i = self.item
-        self.text_label.text, self.en_label.text = i["text"], i["en"]
+        self.text_label.text, self.en_label.text = pp.nb(i["text"]), i["en"]
         anvil.js.get_dom_node(self.text_label).setAttribute("lang", i["lang"])
         self.cell.classes["on"] = i["on"]
         self.cell.classes["line"] = i["line"]
