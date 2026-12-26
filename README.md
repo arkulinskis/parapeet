@@ -25,9 +25,48 @@ in fr-CA, es-ES or it-IT.
 The 13 sample phrases come translated (server_code/sample_phrases.py). On the live app they fill the empty Spanish and
 Italian tables by themselves, but only where the French in the database is word for word the sample's French. The rest
 of the library is translated as a file: **Admin → Phrases → Download all phrases (CSV)** gives one row per phrase per
-language (Lang, LineID, CategoryID, Availability, Basic ... Stupid); add `es` / `it` rows and **Upload Spanish / Italian
-(CSV)**. Only Spanish and Italian rows are written (same LineID = update, empty cells keep the old text; a new LineID is
+language (Lang, LineID, CategoryID, Availability, Basic ... Stupid); add `es` / `it` rows and **Upload a CSV
+file**. Only Spanish and Italian rows are written (same LineID = update, empty cells keep the old text; a new LineID is
 added); French and English rows are skipped. Excel's `;` files and Windows encoding are understood.
+
+## The trip pages (New Dawn, December 2026)
+All of these work without an account, in the three languages, and share the row of links under "Travel".
+
+- **The gate on the wall** (`Components/Wall`, engine `theme/assets/pp-wall.js`): the 3D scene on the landing page and beside the
+  phrasebook card. Two budgies on a parapet; the mood sets their distance, posture and what the other one wears. The gate is
+  shut for vous / usted / Lei and open for tu. Ten flowerpots = ten moods; in the phrasebook they grow with your own mastery.
+  The ten buttons under it do the same. Without WebGL a drawing stands there.
+- **Trip countdown** (`#trip`, `plan.py`, `trip.py`): date, language, places; five phrases a day, the useful ones first, then
+  repeats. "Add to my calendar" makes an .ics file on the device. No emails or notifications. Kept in the browser and, with an
+  account, in the `travel_notes` table.
+- **Show it big** (`#big/<lang>/<ref>`): black on white, turns, can face the other person, keeps the screen awake where allowed.
+- **What they answer back** (`#replies/<ref>`): three likely answers, heard before they're shown; tap or type the word that
+  matters. A word only counts when it is in the answer. No microphone needed.
+- **Offline pocket pack** (`#pocket`, `pocket.py`, `pp-pocket.js`): 48 travel phrases, answers and street clips with sound in
+  IndexedDB, with size, date and Delete. With no connection the app opens here.
+- **Wrong mood warning** (`Components/MoodCheck`, `moodcheck.py`): pick who's listening; says whether the line suits them, why,
+  and which of the ten versions does. Also a warning line in the phrase finder.
+- **Slow, normal, street** (`#sounds`, `street.py`): the reductions French, Spanish and Italian speakers make, with sources.
+- **Phrase postcard** (`#card/<lang>/<ref>/<from>/<words>`): a link with a phrase and a few words; the reader needs no account.
+  Everything is in the address; 24 and 140 characters at most; shown as plain text.
+- **Québec phrases** (`#quebec`, `quebec.py`): 15 expressions, who they suit, the textbook version, the page they were checked on.
+- **Listening bingo** (`#bingo/<card>`) and, after 50 phrases in a language, one link to **Spoken Miles** (`Components/SpokenMiles`).
+
+Refs: `station` (travel phrase), `station~` (to a friend), `12-Boss` (library phrase in a mood), `qc.allo` (Québec).
+
+**Voices**: `tools/voices.py` makes the clips in `theme/assets/pv-<lang>-<group>.json` on this computer (Kokoro, no online
+service); `--check` listens to them again with Whisper. They are computer voices. The street clips are made from written
+sounds (the `say` field). There is no Québec voice: the page uses the device's own fr-CA voice, or shows no Listen button.
+
+**More sets**: Admin -> Phrases -> Upload a CSV file also takes answer sets and Québec phrases (columns in
+`server_code/Extras.py`) into the table `phrase_extras`. `Access` is `free` or `paid`. Larger sets are private: never commit them.
+
+**One-time unlock** ($19, `server_code/lifetime_config.py`): the paid rows of `phrase_extras` and the full offline pack (every phrase the
+account opens, with its recordings). Everything that was free stays free; health and emergency phrases are never locked.
+Off until a Stripe key is set.
+
+After changing a file in `theme/assets`: `python tools/hashes.py`. Tests: `tools/testing/test_pocket.py`, `test_server.py`, `test_lifetime.py`;
+in the browser `tools/ui/travel.js`.
 
 ## What it does
 

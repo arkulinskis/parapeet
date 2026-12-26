@@ -32,6 +32,12 @@ around them with an offset instead of whole files.
   `Phrases.duel_cards` serves basic + free cards only. Options are seeded per card so both players see the same four.
 - Practice call (#call): checked speech = result type "say", self-graded = "recall" (never "said out loud").
   Ringing = `PP.ring` in pp-audio.js.
+- Trip pages (New Dawn, 2026-12-26; the tables below are older than this): #trip, #pocket, #replies, #sounds, #quebec, #bingo, #big, #card. Overview in README.md, "The trip pages".
+  Client: `pocket.py` (refs, sound, the saved pack), `pocket_data.py` (48 phrases, 30 answer sets), `quebec.py`, `street.py`, `moodcheck.py`,
+  `plan.py` (pure logic) + `trip.py` (storage). Engines: `pp-pocket.js` (IndexedDB), `pp-wall.js` (3D). CSS: `pp-nd.css`, prefix `pn-`.
+- Server: `Extras.py` (paid / free sets, offline library), `Travel.py` (trip and ticks), `Lifetime.py` + `lifetime_config.py` ($19).
+- Offline: modules Anvil loads on first use (`re`, `random`) must be fetched while saving the pack (`pocket.save_pack`), or the page fails on the plane.
+- A theme asset changed: `python tools/hashes.py` (touches only the hashes in anvil.yaml).
 <!-- /NOTES -->
 
 ## Pages (`client_code/router.py`)
@@ -49,7 +55,7 @@ around them with an offset instead of whole files.
 | #saved | user | Pages/Saved | 103/42 | list_notes, note_result | #practice |
 | #auth | guest | Pages/Auth | 122/45 | – | #auth #landing |
 | #profile | user | Pages/Profile | 92/58 | delete_account, update_profile | #admin #landing |
-| #admin | admin | Pages/Admin | 133/80 | admin_content, admin_overview, admin_phrases_csv, admin_upload_phrases, list_feedback, list_users | #admin |
+| #admin | admin | Pages/Admin | 150/84 | admin_content, admin_overview, admin_phrases_csv, admin_upload_phrases, list_feedback, list_users | #admin |
 
 ## Server (`server_code/`)
 

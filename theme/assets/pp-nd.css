@@ -2,6 +2,7 @@
    new class starts with pn-. */
 .pn-wrap { padding-top: 22px; }
 .pn-wrap h1 { margin: 0 0 8px; }
+@media (max-width: 860px) { .pn-nav { margin-inline: 0 !important; padding-inline: 0 !important; } }
 .pn-lead, .anvil-role-pn-lead { font-size: 1.12rem; color: var(--c-muted); max-width: 40em; margin: 0 0 22px; }
 .pn-foot { margin-top: 26px !important; }
 .fine { font-size: .875rem; color: var(--c-muted); }
@@ -33,6 +34,7 @@
 .anvil-role-pn-reg { display: inline-block; margin-top: 4px; font-size: .85rem; font-weight: 700; color: var(--c-accent-deep); }
 :root[data-theme="dark"] .anvil-role-pn-reg { color: var(--c-accent); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .anvil-role-pn-reg { color: var(--c-accent); } }
+.pn-row.is-known .anvil-role-pn-text > * { display: inline; }
 .pn-row.is-known .anvil-role-pn-text::after { content: " ✓"; color: var(--c-good); }
 .anvil-role-btn.anvil-role-on > button { background: var(--c-brand-soft); border-color: var(--c-brand); color: var(--c-ink); }
 .anvil-role-btn.anvil-role-rec > button { background: var(--c-bad-deep); border-color: var(--c-bad-deep); color: #fff; }
@@ -60,8 +62,10 @@
 @media (max-width: 560px) {
   .pn-row-tools .anvil-role-btn > button, .pn-row-tools .ui-btn { padding: 6px 11px; font-size: .92rem; box-shadow: none; }
   .pn-row-tools .anvil-role-btn > button .ic, .pn-row-tools .anvil-role-btn > button::before { display: none; }
-  .pn-filter :is(.anvil-role-pn-chips > div, .anvil-role-pn-chips .repeating-panel) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 2px 20px 6px; }
-  .pn-filter > * { min-width: 0; max-width: 100%; } .pn-filter .fc { white-space: nowrap; }
+  .pn-filter :is(.anvil-role-pn-chips > div, .anvil-role-pn-chips .repeating-panel) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px 0 6px; }
+  .pn-filter .anvil-role-pn-chips .ix, .pn-filter .fc { flex: none; }
+  .pn-filter { display: block; } .pn-filter .anvil-role-pn-chips { max-width: calc(100vw - 32px); overflow: hidden; margin-bottom: 10px; }
+  .pn-filter .fc { white-space: nowrap; }
 }
 
 /* account page: sections on the page, not boxes */
@@ -115,8 +119,8 @@
 .pn-sound { display: grid; grid-template-columns: auto minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px clamp(18px, 3vw, 40px); align-items: center; padding: 20px 0; border-bottom: 1px solid var(--c-line); }
 .pn-speeds { display: flex; }
 .pn-speeds button { font: 700 .95rem/1 var(--font-body); min-height: 48px; padding: 0 16px; border: 2px solid var(--c-line-2); background: var(--c-surface); color: var(--c-ink); cursor: pointer; margin-left: -2px; }
-.pn-speeds button:first-child { border-radius: 16px 0 0 16px; margin: 0; }
-.pn-speeds button:last-child { border-radius: 0 16px 16px 0; }
+.pn-speeds .pn-s1 { border-radius: 16px 0 0 16px; margin: 0; }
+.pn-speeds .pn-s3 { border-radius: 0 16px 16px 0; }
 .pn-speeds button.on { background: var(--c-accent); border-color: var(--c-accent); color: #04323b; position: relative; }
 .anvil-role-pn-street { display: block; font: 500 1.1rem/1.4 var(--font-display); color: var(--c-bad-deep); }
 :root[data-theme="dark"] .anvil-role-pn-street { color: var(--c-bad); }
@@ -205,15 +209,15 @@
 /* landing hero: the scene is the page */
 .pn-hero { position: relative; padding: clamp(16px, 2.2vw, 30px) 0 10px; }
 /* above the canvas: it reaches up behind the text */
-.pn-hero-in { position: relative; z-index: 1; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 18px clamp(28px, 5vw, 72px); align-items: end; }
+.pn-hero-in { position: relative; z-index: 1; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 18px clamp(28px, 5vw, 72px); align-items: start; }
 .pn-hero h1 { font-weight: 600; font-size: clamp(2.3rem, 5.2vw, 3.9rem); line-height: 1.02; margin: 0 0 14px; text-wrap: balance; }
 .pn-hero h1 em { color: var(--c-brand); font-style: normal; white-space: nowrap; }
 .pn-hero .lp-lead { margin-bottom: 20px; }
-.pn-hero-say { min-height: 236px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; justify-content: flex-end; }
+.pn-hero-say { min-height: 306px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .pn-hero-say .anvil-role-lp-langs { margin-bottom: 4px; }
 .anvil-role-pn-hero-who { --tone: var(--c-brand); font-weight: 800; color: color-mix(in srgb, var(--tone) 50%, var(--c-ink)); }
 .anvil-role-pn-hero-text { font: 600 clamp(1.35rem, 2.6vw, 1.95rem)/1.22 var(--font-display); color: var(--c-ink); }
-.pn-hero .pn-stage { height: clamp(330px, 38vw, 470px); margin-top: -34px; }
+.pn-hero .pn-stage { height: clamp(330px, 38vw, 470px); margin-top: -80px; }
 .pn-hero .anvil-role-pn-moods { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 .pn-hero .anvil-role-pn-moods > div, .pn-hero .anvil-role-pn-moods .repeating-panel { justify-content: center; }
 .pn-hero .anvil-role-pn-wall-cap { text-align: center; padding: 0 24px; }
@@ -226,13 +230,15 @@
   .pn-hero .lp-lead { order: 2; font-size: 1rem; line-height: 1.4; margin-bottom: 12px; }
   .pn-hero-say { order: 3; min-height: 212px; justify-content: flex-start; gap: 2px; position: relative; z-index: 1; }
   .pn-hero .pn-wall { order: 4; }
-  .pn-hero .lp-cta { order: 5; margin-top: 12px; }
-  .pn-hero .lp-signup { order: 6; }
-  .pn-hero .pn-stage { height: 236px; margin-top: -8px; }
+  .pn-hero .lp-cta { order: 5; margin-top: 12px; margin-inline: 0; padding-inline: 20px; }
+  .pn-hero .lp-signup { order: 6; margin-inline: 0; padding-inline: 20px; }
+  .pn-hero .pn-stage { height: 212px; margin: -26px 0 -18px; }
+  .pn-hero-say .anvil-label, .pn-hero-say [class*="anvil-role-"] { margin-block: 0; }
   .pn-hero .anvil-role-pn-moods { padding: 0; }
   .pn-hero .anvil-role-pn-moods > div, .pn-hero .anvil-role-pn-moods .repeating-panel { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px 20px 6px; }
   .pn-hero .anvil-role-pn-moods .fc { white-space: nowrap; }
-  .pn-hero .anvil-role-pn-wall-cap { text-align: left; padding: 0 20px; margin-top: 4px; }
+  .pn-hero .anvil-role-pn-wall-cap { display: none; }
+  .pn-hero-say .anvil-role-pn-hero-who { margin-top: 2px; }
 }
 .pn-findband .lp-find { margin: 16px 0; }
 /* opened-up landing parts */

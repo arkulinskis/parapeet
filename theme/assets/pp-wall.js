@@ -185,7 +185,7 @@
         birdFrame(me, pose.me, -pose.gap, 1, t, k); birdFrame(you, pose.you, pose.gap, -1, t, k);
         tmp.setHex(pose.tone); you.body.color.lerp(tmp, k); tmp.lerp(new T.Color(0xffffff), 0.45); you.belly.color.lerp(tmp, k);
         gateNow = ease(gateNow, state.reg === 'formal' ? 1 : state.reg === 'familiar' ? 0 : 0.45, k);
-        hinge.rotation.y = -gateNow * 1.02;
+        hinge.rotation.y = -(1 - gateNow) * 1.3;   // 1 = shut, across the gateway
         pots.forEach(function (p, n) {
           var on = p.key === state.mood, g = Math.max(0, Math.min(1, state.grow[p.key] || 0));
           p.v = ease(p.v, g, k); p.lift = ease(p.lift, on ? 1 : 0, k);
