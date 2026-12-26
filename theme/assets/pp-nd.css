@@ -217,7 +217,7 @@
 .pn-hero-say .anvil-role-lp-langs { margin-bottom: 4px; }
 .anvil-role-pn-hero-who { --tone: var(--c-brand); font-weight: 800; color: color-mix(in srgb, var(--tone) 50%, var(--c-ink)); }
 .anvil-role-pn-hero-text { font: 600 clamp(1.35rem, 2.6vw, 1.95rem)/1.22 var(--font-display); color: var(--c-ink); }
-.pn-hero .pn-stage { height: clamp(330px, 38vw, 470px); margin-top: -80px; }
+.pn-hero .pn-stage { height: clamp(330px, 38vw, 470px); margin-top: -54px; }
 .pn-hero .anvil-role-pn-moods { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 .pn-hero .anvil-role-pn-moods > div, .pn-hero .anvil-role-pn-moods .repeating-panel { justify-content: center; }
 .pn-hero .anvil-role-pn-wall-cap { text-align: center; padding: 0 24px; }
@@ -263,6 +263,7 @@
 .pn-streetline { font-size: .92rem; color: var(--c-muted); margin: 10px 0; }
 .pn-streetline b { color: var(--c-ink); }
 .pn-streetline .anvil-role-pn-x, .pn-streetline .anvil-label, .pn-streetline .column-panel { display: inline; }
+.pn-check { margin: 28px auto 0; padding-top: 22px; border-top: 1px solid var(--c-line); max-width: 600px; }
 .pn-check h3 { font-size: 1.1rem; }
 .pn-verdict { display: flex; gap: 12px; margin-top: 14px; padding-left: 14px; border-left: 6px solid var(--c-good); }
 .pn-verdict > .ic { margin-top: 3px; color: var(--c-good); }

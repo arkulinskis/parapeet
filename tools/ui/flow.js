@@ -50,8 +50,8 @@
 
   try {
     // ---- landing: a live card in the hero
-    await page('#landing', () => $('.lp-hero .pc-card'), 'landing');
-    ok($('.lp-hero a[href="#auth/signup"]'), 'landing: hero has a sign-up link');
+    await page('#landing', () => $('.pn-findband .pc-card'), 'landing');
+    ok($('.pn-hero a[href="#auth/signup"]'), 'landing: hero has a sign-up link');
     ok(mood() === 'Lover', 'landing: the demo card starts on the Lover mood');
     await drag(-200, 0);
     ok(mood() === 'Admiring', 'landing: dragging the card left shows the next mood (Admiring)');
@@ -82,8 +82,8 @@
     await sleep(700);
     ok(!$$('.pc-inner.flipped').find(vis), 'practice: a tap flips it back');
     $$('.pc-chip').find((c) => txt(c) === 'Boss').click(); await sleep(800);
-    ok(mood() === 'Boss' && /Talking to your boss/.test(txt($('.pr-mood'))), 'practice: tapping a mood chip jumps there, the side panel explains it');
-    ok(/vous/.test(txt($('.pr-mood'))), 'practice: the register (vous) is shown');
+    ok(mood() === 'Boss' && /Talking to your boss/.test(txt($('.pn-moodtext'))), 'practice: tapping a mood chip jumps there, the side panel explains it');
+    ok(/vous/.test(txt($('.pn-moodtext'))), 'practice: the register (vous) is shown');
     const s0 = seeds();
     await click('.anvil-role-tool button', 'Got it');
     await until(() => seeds() === s0 + 1, 'Got it earns a seed');
@@ -96,7 +96,7 @@
     await click('.anvil-role-tool button', 'Say it');
     await sleep(1200);
     ok(seeds() === s0 + 4, 'practice: a wrong attempt earns nothing');
-    await click('.anvil-role-tool button', 'All moods');
+    await click('.pn-quiet button', 'All moods');
     await until(() => $$('.cm-row').length === 10, 'compare dialog');
     ok($$('.cm-row mark').length > 0, 'compare: the words that change are highlighted');
     const lover = $$('.cm-row').find((r) => /Lover/.test(txt(r)));
@@ -106,7 +106,7 @@
     await click('.anvil-role-tool button', 'Save');
     await click('.anvil-modal-content button', 'Not now');
     ok(true, 'practice: Save asks a guest to join first');
-    await click('.anvil-role-tool button', 'Hands-free');
+    await click('.pn-quiet button', 'Hands-free');
     await until(() => $('.hf'), 'hands-free options');
     await click('.anvil-modal-content button', 'Start listening');
     await until(() => vis($('.pr-hf')), 'hands-free running');
@@ -126,7 +126,7 @@
     await until(() => window.UI_READY && txt($('.pp-lang')) === 'ES' && /Hola/.test(front()), 'the Spanish phrasebook', 30000);
     ok(txt($$('.pc-lang').find(vis)) === 'ES' && $$('.anvil-role-btn button').some((b) => txt(b) === 'Spanish first'), 'practice: Spanish cards (ES), "Spanish first"');
     $$('.pc-chip').find((c) => txt(c) === 'Client').click(); await sleep(800);
-    ok(/usted/.test(txt($('.pr-mood'))) && /ayudarle/.test(front()), 'practice: the Spanish client mood shows "usted · formal"');
+    ok(/usted/.test(txt($('.pn-moodtext'))) && /ayudarle/.test(front()), 'practice: the Spanish client mood shows "usted · formal"');
     $$('.pc-chip').find((c) => txt(c) === 'Boss').click(); await sleep(800);
     ok(!$$('.pc-card.pc-known').find(vis), 'practice: "Got it" in French does not mark the Spanish card');
     await page('#landing', () => $$('.anvil-role-lp-langs .lc').length === 3, 'landing in Spanish');
