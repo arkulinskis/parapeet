@@ -163,6 +163,12 @@ def set_points(id, type, status):
     if email is None or type not in ("Basic", "Boss", "Client", "Colleague", "Lover", "Sad", "Frustrated", "Agressive",
                                        "Impressed", "Stupid") or status not in ("0", "1", "2", "3"):
         return False
+    try:
+        id = int(id)
+    except (TypeError, ValueError, OverflowError):
+        return False
+    if not 0 <= id <= 20000:   # the text below is padded to this length
+        return False
     row = app_tables.userpoints.get(user=email)
     if row is None:
         return False
