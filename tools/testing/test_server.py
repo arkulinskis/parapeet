@@ -448,7 +448,7 @@ PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "lega
           # the original app's functions: they check the user inside and answer "Sign in first" / False / None
           "save_note", "delete_note", "update_note", "get_notes", "update_local_storage", "get_music", "get_video",
           "get_voice", "send_interest", "is_alive_check", "set_points", "get_points", "lifetime_status", "lifetime_confirm",
-          "get_extras"}  # free rows only; paid ones as a count
+          "get_extras", "recordings_page", "recordings_all", "recording_link",}  # free rows only; paid ones as a count
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue

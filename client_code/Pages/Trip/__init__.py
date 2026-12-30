@@ -14,6 +14,7 @@ class Trip(TripTemplate):
 
     def __init__(self, args: tuple = (), **properties):
         super().__init__(**properties)
+        self.recording_bar.page = "phrases:" + state.lang()
         self.lang, self.places, self.playing = state.lang(), [], False
         self.lang_panel.add_event_handler("x-chip", self._lang)
         self.place_panel.add_event_handler("x-chip", self._place)

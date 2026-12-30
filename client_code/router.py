@@ -31,6 +31,7 @@ PAGES = {
     "card": (None, "A phrase postcard"),
     "saved": ("user", "Saved phrases"),
     "auth": ("guest", "Sign in"),
+    "audio": (None, "Listen to the course"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
@@ -97,6 +98,9 @@ def _form(name):
     if name == "auth":
         from .Pages.Auth import Auth
         return Auth
+    if name == "audio":
+        from .Pages.Audio import Audio
+        return Audio
     if name == "profile":
         from .Pages.Profile import Profile
         return Profile

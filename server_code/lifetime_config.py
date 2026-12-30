@@ -16,6 +16,7 @@ FREE = [
     "Trip countdown, Show it big, postcards, bingo and every health phrase",
 ]
 PAID = [
+    "39 recordings: the course read aloud, 2 hours",
     "The large Québec pack: 30 more expressions, each with when to use it",
     "12 more answer sets in each language, for phrasebook lines",
     "The full offline pack: every phrase your account opens, with its recorded voices, on your phone",
